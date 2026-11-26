@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" id="pwa-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&amp;family=Barlow:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -57,23 +58,35 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
   font-size:11px;font-weight:700;color:var(--sub);background:var(--surface);z-index:1500;transition:height 0.15s ease;}
 
 /* TOPBAR */
+/* ── COMPANY RIBBON (option C): company name + badge, top of every screen ── */
+  .co-ribbon{display:flex;align-items:center;gap:12px;color:#fff;flex-shrink:0;
+    background:var(--accent);background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 66%,#000));
+    clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);}
+  .co-mono{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;font:700 14px 'Poppins',system-ui,sans-serif;flex:none;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+  .co-txt{min-width:0}
+  .co-name{font-family:'Poppins',system-ui,sans-serif;font-weight:700;line-height:1.12;word-break:break-word;text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.25)}
+  .co-sub{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.9;margin-top:3px;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+  .screen > .co-ribbon{padding:10px 14px 24px}
+  .co-qr{margin-left:auto;flex:none;align-self:flex-start;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);color:#fff;font-size:18px;padding:0;cursor:pointer;line-height:1}
+  .pin-qr{margin-top:16px;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer;text-align:center;padding:8px}
+  .topbar .kab-logo{display:none}
 .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;min-height:54px;}
 .tb-left{display:flex;align-items:center;gap:10px;}
-.kab-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#f0a500,#d48000);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;color:#0a0e1a;flex-shrink:0;}
+.kab-logo{width:34px;height:34px;border-radius:calc(9px*var(--rscale,1));background:linear-gradient(135deg,#f0a500,#d48000);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;color:#0a0e1a;flex-shrink:0;}
 .tb-title{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;letter-spacing:0.5px;line-height:1.1;}
 .tb-sub{font-size:10px;color:var(--muted);font-weight:500;}
 .tb-right{display:flex;align-items:center;gap:6px;}
-.tb-badge{border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:0.3px;}
+.tb-badge{border-radius:calc(6px*var(--rscale,1));padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:0.3px;}
 .badge-admin{background:rgba(240,165,0,0.15);color:var(--gold);border:1px solid rgba(240,165,0,0.3);}
 .badge-sealer{background:rgba(6,182,212,0.15);color:var(--teal);border:1px solid rgba(6,182,212,0.3);}
 .badge-foreman{background:rgba(139,92,246,0.15);color:var(--purple);border:1px solid rgba(139,92,246,0.3);}
 .badge-post{background:rgba(249,115,22,0.15);color:var(--orange);border:1px solid rgba(249,115,22,0.3);}
-.tb-btn{background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.3);color:var(--accent);border-radius:8px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;}
+.tb-btn{background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.3);color:var(--accent);border-radius:calc(8px*var(--rscale,1));padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;}
 
 /* SCROLL */
 .scroll{flex:1;overflow-y:auto;padding:12px 14px 90px;}
 .scroll::-webkit-scrollbar{width:2px;}
-.scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:2px;}
+.scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:calc(2px*var(--rscale,1));}
 
 /* BOTTOM NAV */
 .bnav{display:flex;background:var(--surface);border-top:1px solid var(--border);padding:4px 0 env(safe-area-inset-bottom,6px);flex-shrink:0;min-height:56px;position:relative;z-index:10;}
@@ -84,17 +97,17 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 /* FILTER CHIPS */
 .fchips{display:flex;gap:6px;padding:8px 14px;flex-shrink:0;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--border);}
 .fchips::-webkit-scrollbar{display:none;}
-.chip{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:20px;padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--muted);transition:all 0.2s;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;}
+.chip{background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--muted);transition:all 0.2s;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;}
 .chip.active{background:var(--gold2);border-color:rgba(240,165,0,0.4);color:var(--gold);}
 
 /* STATS GRID */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
-.stat-box{background:var(--card);border-radius:10px;padding:10px 6px;text-align:center;border:1px solid var(--border);}
+.stat-box{background:var(--card);border-radius:calc(10px*var(--rscale,1));padding:10px 6px;text-align:center;border:1px solid var(--border);}
 .stat-n{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;line-height:1;}
 .stat-l{font-size:9px;color:var(--muted);font-weight:600;margin-top:2px;text-transform:uppercase;letter-spacing:0.5px;}
 
 /* TRUCK CARD */
-.truck-card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:9px;border:1px solid var(--border);border-left:3px solid var(--border);transition:border-color 0.2s;}
+.truck-card{background:var(--card);border-radius:calc(12px*var(--rscale,1));padding:12px;margin-bottom:9px;border:1px solid var(--border);border-left:3px solid var(--border);transition:border-color 0.2s;}
 .truck-card.started{border-left-color:var(--blue);}
 .truck-card.half{border-left-color:var(--gold);}
 .truck-card.finished{border-left-color:var(--green);}
@@ -103,11 +116,11 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 .tc-plate{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;letter-spacing:1px;}
 .tc-time{font-size:10px;color:var(--muted);margin-top:2px;}
 .tc-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px;}
-.tc-field{background:rgba(255,255,255,0.03);border-radius:7px;padding:6px 8px;}
+.tc-field{background:rgba(255,255,255,0.03);border-radius:calc(7px*var(--rscale,1));padding:6px 8px;}
 .tc-field-l{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:0.4px;}
 .tc-field-v{font-size:13px;font-weight:700;margin-top:1px;}
 .tc-acts{display:flex;gap:6px;flex-wrap:wrap;}
-.tc-btn{border-radius:7px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid;font-family:'Barlow',sans-serif;transition:opacity 0.2s;}
+.tc-btn{border-radius:calc(7px*var(--rscale,1));padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid;font-family:'Barlow',sans-serif;transition:opacity 0.2s;}
 .tc-btn:active{opacity:0.7;}
 .btn-edit{background:var(--blue2);border-color:rgba(59,130,246,0.3);color:var(--blue);}
 .btn-del{background:var(--red2);border-color:rgba(239,68,68,0.3);color:var(--red);}
@@ -116,14 +129,14 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 .btn-collect.on{background:var(--green2);border-color:rgba(16,185,129,0.4);color:var(--green);}
 
 /* LOAD STATUS BADGES */
-.s-badge{display:inline-flex;align-items:center;gap:4px;border-radius:5px;padding:2px 7px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px;}
+.s-badge{display:inline-flex;align-items:center;gap:4px;border-radius:calc(5px*var(--rscale,1));padding:2px 7px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px;}
 .s-started{background:var(--blue2);color:var(--blue);}
 .s-half{background:var(--gold2);color:var(--gold);}
 .s-finished{background:var(--green2);color:var(--green);}
 .s-bashal{background:var(--bashal2);color:var(--bashal);}
 
 /* POST BADGE in card */
-.post-pill{display:inline-block;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);color:var(--orange);border-radius:5px;padding:1px 6px;font-size:10px;font-weight:800;font-family:'Barlow Condensed',sans-serif;}
+.post-pill{display:inline-block;background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);color:var(--orange);border-radius:calc(5px*var(--rscale,1));padding:1px 6px;font-size:10px;font-weight:800;font-family:'Barlow Condensed',sans-serif;}
 
 /* SECTION HEADER */
 .sec-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
@@ -131,9 +144,9 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 .sec-action{font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;}
 
 /* POST CARD (replaces worker card) */
-.post-card{background:var(--card);border-radius:12px;margin-bottom:10px;border:1px solid var(--border);overflow:hidden;}
+.post-card{background:var(--card);border-radius:calc(12px*var(--rscale,1));margin-bottom:10px;border:1px solid var(--border);overflow:hidden;}
 .pc-hdr{display:flex;align-items:center;gap:10px;padding:13px;cursor:pointer;}
-.pc-av{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;flex-shrink:0;}
+.pc-av{width:40px;height:40px;border-radius:calc(10px*var(--rscale,1));display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;flex-shrink:0;}
 .pc-name{font-size:15px;font-weight:700;}
 .pc-sub{font-size:11px;color:var(--muted);margin-top:1px;}
 .pc-right{margin-left:auto;text-align:right;}
@@ -142,38 +155,38 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 .pc-body{padding:0 13px 13px;border-top:1px solid var(--border);display:none;}
 .pc-body.open{display:block;}
 .pc-stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 0;}
-.pc-stat{background:rgba(255,255,255,0.03);border-radius:8px;padding:8px;text-align:center;}
+.pc-stat{background:rgba(255,255,255,0.03);border-radius:calc(8px*var(--rscale,1));padding:8px;text-align:center;}
 .pc-stat-n{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;}
 .pc-stat-l{font-size:9px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-top:2px;}
 .plate-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
-.plate-tag{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;}
+.plate-tag{background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:calc(6px*var(--rscale,1));padding:3px 8px;font-size:11px;font-weight:700;}
 
 /* DAY HEADER */
-.day-header{background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.2);border-radius:8px;padding:6px 12px;margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--gold);letter-spacing:0.5px;}
+.day-header{background:rgba(240,165,0,0.08);border:1px solid rgba(240,165,0,0.2);border-radius:calc(8px*var(--rscale,1));padding:6px 12px;margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--gold);letter-spacing:0.5px;}
 
 /* MANAGE */
-.manage-row{background:var(--card);border-radius:10px;padding:11px 13px;margin-bottom:8px;border:1px solid var(--border);display:flex;align-items:center;gap:10px;}
-.manage-av{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;flex-shrink:0;}
+.manage-row{background:var(--card);border-radius:calc(10px*var(--rscale,1));padding:11px 13px;margin-bottom:8px;border:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.manage-av{width:36px;height:36px;border-radius:calc(9px*var(--rscale,1));display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:13px;flex-shrink:0;}
 .manage-name{font-size:14px;font-weight:700;flex:1;}
 .manage-sub{font-size:10px;color:var(--muted);}
 .manage-name-edit{font-size:14px;font-weight:700;flex:1;background:transparent;border:none;border-bottom:1.5px dashed transparent;color:var(--text);font-family:'Barlow',sans-serif;padding:2px 0;width:100%;min-width:0;}
 .manage-name-edit:focus{outline:none;border-bottom-color:var(--gold);}
 .manage-acts{display:flex;gap:5px;}
-.m-btn{border-radius:7px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid;}
+.m-btn{border-radius:calc(7px*var(--rscale,1));padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid;}
 .m-btn-pin{background:var(--blue2);border-color:rgba(59,130,246,0.3);color:var(--blue);}
 .m-btn-del{background:var(--red2);border-color:rgba(239,68,68,0.3);color:var(--red);}
 .m-btn-perm{background:rgba(139,92,246,0.12);border-color:rgba(139,92,246,0.3);color:var(--purple);}
 /* PIN reveal */
-.pin-reveal{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--accent);background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.25);border-radius:6px;padding:2px 8px;letter-spacing:1px;}
+.pin-reveal{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--accent);background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.25);border-radius:calc(6px*var(--rscale,1));padding:2px 8px;letter-spacing:1px;}
 
 /* LOGIN */
 .login-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:10px;overflow-y:auto;}
-.login-logo{width:70px;height:70px;border-radius:18px;background:linear-gradient(135deg,#f0a500,#d48000);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;color:#0a0e1a;margin-bottom:4px;}
+.login-logo{width:70px;height:70px;border-radius:calc(18px*var(--rscale,1));background:linear-gradient(135deg,#f0a500,#d48000);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;color:#0a0e1a;margin-bottom:4px;}
 .login-title{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;letter-spacing:1px;}
 .login-sub{font-size:12px;color:var(--muted);margin-bottom:8px;}
-.who-btn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:13px;padding:12px 14px;cursor:pointer;width:100%;max-width:340px;transition:border-color 0.15s;}
+.who-btn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:calc(13px*var(--rscale,1));padding:12px 14px;cursor:pointer;width:100%;max-width:340px;transition:border-color 0.15s;}
 .who-btn:active{border-color:var(--accent);}
-.who-av{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;flex-shrink:0;}
+.who-av{width:40px;height:40px;border-radius:calc(10px*var(--rscale,1));display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;flex-shrink:0;}
 .who-name{font-size:15px;font-weight:700;line-height:1;}
 .who-role{font-size:11px;color:var(--muted);margin-top:2px;}
 .who-arrow{margin-left:auto;color:var(--muted);font-size:16px;}
@@ -188,20 +201,20 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 .pin-dot.filled{background:var(--accent);}
 .pin-err{color:var(--red);font-size:12px;min-height:16px;font-weight:600;margin-bottom:6px;}
 .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:270px;}
-.pin-key{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:15px;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;cursor:pointer;text-align:center;transition:background 0.1s,transform 0.1s;}
+.pin-key{background:var(--card);border:1px solid var(--border);border-radius:calc(13px*var(--rscale,1));padding:15px;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;cursor:pointer;text-align:center;transition:background 0.1s,transform 0.1s;}
 .pin-key:active{background:var(--gold2);transform:scale(0.94);}
 .pin-back{font-size:13px;font-family:'Barlow',sans-serif;}
 
 /* MODAL */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);z-index:200;display:none;align-items:flex-end;justify-content:center;}
 .overlay.open{display:flex;}
-.modal{background:var(--surface);border-radius:22px 22px 0 0;padding:18px 16px 30px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
+.modal{background:var(--surface);border-radius:calc(22px*var(--rscale,1)) calc(22px*var(--rscale,1)) 0 0;padding:18px 16px 30px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
 .modal::-webkit-scrollbar{width:2px;}
-.modal-handle{width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:2px;margin:0 auto 14px;}
+.modal-handle{width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:calc(2px*var(--rscale,1));margin:0 auto 14px;}
 .modal-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;margin-bottom:14px;}
 .form-group{margin-bottom:12px;}
 .form-label{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px;}
-.form-input,.form-select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 13px;color:var(--text);font-size:14px;outline:none;font-family:'Barlow',sans-serif;transition:border-color 0.2s;}
+.form-input,.form-select{width:100%;background:var(--card);border:1px solid var(--border);border-radius:calc(10px*var(--rscale,1));padding:11px 13px;color:var(--text);font-size:14px;outline:none;font-family:'Barlow',sans-serif;transition:border-color 0.2s;}
 .form-input:focus,.form-select:focus{border-color:var(--accent);}
 /* ── Formulaire Add Truck compact ── */
 #m-truck .modal-title{margin-bottom:8px;}
@@ -213,7 +226,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 #m-truck .type-opt{padding-top:6px;padding-bottom:6px;}
 #m-truck .t-icon{font-size:20px;}
 /* ── Plaque : blanc + cadre bleu, très visible de loin ── */
-#f-plate{background:#fff;color:#000;-webkit-text-fill-color:#000;border:4px solid #2979FF;border-radius:12px;padding:14px 10px;min-height:70px;
+#f-plate{background:#fff;color:#000;-webkit-text-fill-color:#000;border:4px solid #2979FF;border-radius:calc(12px*var(--rscale,1));padding:14px 10px;min-height:70px;
   font-family:'Barlow Condensed','Arial Black',Impact,sans-serif;font-size:38px;font-weight:900;letter-spacing:0.08em;text-align:center;text-transform:uppercase;
   box-shadow:0 0 0 4px rgba(41,121,255,0.3);}
 #f-plate::placeholder{color:rgba(0,0,0,0.35);-webkit-text-fill-color:rgba(0,0,0,0.35);font-size:26px;font-weight:800;}
@@ -223,7 +236,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 
 /* TYPE GRID (3 types) */
 .type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;}
-.type-opt{cursor:pointer;border:2px solid var(--border);border-radius:10px;padding:10px 4px;text-align:center;background:rgba(255,255,255,0.02);transition:all 0.15s;}
+.type-opt{cursor:pointer;border:2px solid var(--border);border-radius:calc(10px*var(--rscale,1));padding:10px 4px;text-align:center;background:rgba(255,255,255,0.02);transition:all 0.15s;}
 .type-opt .t-icon{font-size:24px;}
 .type-opt .t-label{font-size:9px;font-weight:800;margin-top:4px;text-transform:uppercase;letter-spacing:0.4px;}
 .type-opt.active-shirac{border-color:#10b981;background:rgba(16,185,129,0.1);}
@@ -232,7 +245,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 
 /* STATUS GRID (4 load statuses) */
 .status-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:4px;}
-.status-opt{cursor:pointer;border:2px solid var(--border);border-radius:10px;padding:9px 4px;text-align:center;font-size:11px;font-weight:700;transition:all 0.15s;color:var(--muted);}
+.status-opt{cursor:pointer;border:2px solid var(--border);border-radius:calc(10px*var(--rscale,1));padding:9px 4px;text-align:center;font-size:11px;font-weight:700;transition:all 0.15s;color:var(--muted);}
 .status-opt.active-started{border-color:var(--blue);background:var(--blue2);color:var(--blue);}
 .status-opt.active-half{border-color:var(--gold);background:var(--gold2);color:var(--gold);}
 .status-opt.active-finished{border-color:var(--green);background:var(--green2);color:var(--green);}
@@ -240,16 +253,16 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 
 /* POST GRID (for selecting post in form) */
 .post-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px;}
-.post-opt{cursor:pointer;border:2px solid var(--border);border-radius:8px;padding:8px 4px;text-align:center;font-size:11px;font-weight:800;font-family:'Barlow Condensed',sans-serif;transition:all 0.15s;color:var(--muted);}
+.post-opt{cursor:pointer;border:2px solid var(--border);border-radius:calc(8px*var(--rscale,1));padding:8px 4px;text-align:center;font-size:11px;font-weight:800;font-family:'Barlow Condensed',sans-serif;transition:all 0.15s;color:var(--muted);}
 .post-opt.active-post{border-color:var(--orange);background:var(--orange2);color:var(--orange);}
 
-.btn-pri{width:100%;background:linear-gradient(135deg,#f0a500,#d48000);color:#0a0e1a;border:none;border-radius:11px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;}
-.btn-sec{width:100%;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:11px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;}
-.btn-danger{width:100%;background:var(--red2);color:var(--red);border:1px solid rgba(239,68,68,0.3);border-radius:11px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;}
+.btn-pri{width:100%;background:linear-gradient(135deg,#f0a500,#d48000);color:#0a0e1a;border:none;border-radius:calc(11px*var(--rscale,1));padding:13px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:8px;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;}
+.btn-sec{width:100%;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:calc(11px*var(--rscale,1));padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;}
+.btn-danger{width:100%;background:var(--red2);color:var(--red);border:1px solid rgba(239,68,68,0.3);border-radius:calc(11px*var(--rscale,1));padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;}
 .perm-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
 .perm-row:last-child{border-bottom:none;}
 .perm-label{font-size:13px;font-weight:600;}
-.toggle{width:44px;height:24px;background:rgba(255,255,255,0.1);border-radius:12px;position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;}
+.toggle{width:44px;height:24px;background:rgba(255,255,255,0.1);border-radius:calc(12px*var(--rscale,1));position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;}
 .toggle.on{background:var(--green);}
 .toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;transition:left 0.2s;}
 .toggle.on::after{left:23px;}
@@ -260,27 +273,27 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 .empty p{font-size:13px;}
 
 /* TOAST */
-.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:rgba(26,34,53,0.97);color:var(--text);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;border:1px solid var(--border2);box-shadow:0 4px 20px rgba(0,0,0,0.4);}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:rgba(26,34,53,0.97);color:var(--text);padding:10px 20px;border-radius:calc(20px*var(--rscale,1));font-size:13px;font-weight:700;z-index:999;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;border:1px solid var(--border2);box-shadow:0 4px 20px rgba(0,0,0,0.4);}
 .toast.show{opacity:1;}
 
 /* DIVIDER */
 .section-divider{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--border);}
 
 /* REPORT */
-.rep-card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px;border:1px solid var(--border);}
+.rep-card{background:var(--card);border-radius:calc(12px*var(--rscale,1));padding:14px;margin-bottom:12px;border:1px solid var(--border);}
 .rep-card-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--sub);margin-bottom:10px;}
 .rep-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
 .rep-row:last-child{border-bottom:none;}
 .rep-k{font-size:12px;color:var(--sub);}
 .rep-v{font-size:15px;font-weight:800;}
-.big-stat{text-align:center;padding:16px;background:var(--card);border-radius:12px;border:1px solid var(--border);margin-bottom:12px;}
+.big-stat{text-align:center;padding:16px;background:var(--card);border-radius:calc(12px*var(--rscale,1));border:1px solid var(--border);margin-bottom:12px;}
 .big-n{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;line-height:1;}
 .big-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
-.prog-bar{background:rgba(255,255,255,0.06);border-radius:4px;height:6px;overflow:hidden;margin-top:6px;}
-.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#10b981,#06b6d4);transition:width 0.6s;}
+.prog-bar{background:rgba(255,255,255,0.06);border-radius:calc(4px*var(--rscale,1));height:6px;overflow:hidden;margin-top:6px;}
+.prog-fill{height:100%;border-radius:calc(4px*var(--rscale,1));background:linear-gradient(90deg,#10b981,#06b6d4);transition:width 0.6s;}
 
 /* SEALER INCOMING BANNER */
-.incoming-banner{background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:10px 13px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.incoming-banner{background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:calc(10px*var(--rscale,1));padding:10px 13px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
 .incoming-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 1.5s infinite;}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
 .incoming-text{font-size:12px;font-weight:700;color:var(--green);}
@@ -290,7 +303,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
   position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
   background:linear-gradient(135deg,#1a1000,#3a2500);
   border:1px solid rgba(240,165,0,0.45);
-  border-radius:18px;padding:14px 16px;
+  border-radius:calc(18px*var(--rscale,1));padding:14px 16px;
   display:flex;align-items:center;gap:12px;
   z-index:9000;box-shadow:0 8px 32px rgba(0,0,0,0.7);
   max-width:390px;width:calc(100% - 24px);
@@ -305,7 +318,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 .pwa-banner-sub{font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;}
 .pwa-inst-btn{
   background:linear-gradient(135deg,#f0a500,#d48000);
-  border:none;color:#0a0e1a;border-radius:11px;
+  border:none;color:#0a0e1a;border-radius:calc(11px*var(--rscale,1));
   padding:9px 15px;font-size:13px;font-weight:800;
   cursor:pointer;white-space:nowrap;font-family:'Barlow',sans-serif;
 }
@@ -326,12 +339,21 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 .splash-icon{border-radius:24%;box-shadow:0 16px 48px rgba(0,0,0,0.8);}
 .splash-title{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:#fff;letter-spacing:1px;}
 .splash-sub{font-size:13px;color:rgba(255,255,255,0.45);}
-.splash-loader{width:48px;height:4px;background:rgba(255,255,255,0.12);border-radius:2px;overflow:hidden;margin-top:6px;}
-.splash-loader-bar{height:100%;width:0%;background:linear-gradient(90deg,#f0a500,#fbbf24);border-radius:2px;animation:loadBar 2s ease forwards;}
+.splash-loader{width:48px;height:4px;background:rgba(255,255,255,0.12);border-radius:calc(2px*var(--rscale,1));overflow:hidden;margin-top:6px;}
+.splash-loader-bar{height:100%;width:0%;background:linear-gradient(90deg,#f0a500,#fbbf24);border-radius:calc(2px*var(--rscale,1));animation:loadBar 2s ease forwards;}
 @keyframes loadBar{0%{width:0%}60%{width:70%}100%{width:100%}}
+
+.pin-dot.ok{background:#22c55e !important;animation:pinpulse .9s ease-in-out infinite;}
+.pin-dot.ok:nth-child(2){animation-delay:.1s}.pin-dot.ok:nth-child(3){animation-delay:.2s}.pin-dot.ok:nth-child(4){animation-delay:.3s}.pin-dot.ok:nth-child(5){animation-delay:.4s}.pin-dot.ok:nth-child(6){animation-delay:.5s}
+@keyframes pinpulse{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+.pin-spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(34,197,94,.3);border-top-color:#22c55e;border-radius:50%;animation:sbspin .7s linear infinite;vertical-align:-2px;margin-right:6px;}
+.tb-company{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#60a5fa;line-height:1.15;}
+.tb-who{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;line-height:1;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px;background:linear-gradient(90deg,#38bdf8,#a78bfa 60%,#f472b6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+#suspendedOverlay{display:none;position:fixed;inset:0;background:#0a0e1a;z-index:99999;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:32px;text-align:center;}
 </style>
 </head>
 <body>
+<div id="suspendedOverlay"><div style="font-size:48px">🚫</div><div style="font-size:20px;font-weight:700">Account suspended</div><div id="suspendedMsg" style="opacity:.8;font-size:15px"></div><div class="pin-key" style="max-width:240px" onclick="switchCompany()">🏢 Switch company</div></div>
 
 <!-- ══════════════════════ GLOBAL SYNC BAR ══════════════════════ -->
 <!-- Always visible, on every screen, for every role. Shows live connection
@@ -346,147 +368,17 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 <div id="pull-indicator" style="height: 0px;">↓ Pull to refresh</div>
 
 <!-- ══════════════════════ LOGIN ══════════════════════ -->
-<div class="screen active" id="s-login">
+<div class="screen" id="s-login">
   <div class="login-wrap">
     <div class="login-logo">AGS</div>
     <div class="login-title">Agash</div>
     <div class="login-sub" id="login-sub-status">Agash · Djibouti · Live 🟢 · haaa-3b06e</div>
-    <div id="who-list" style="width:100%;max-width:360px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px;"><div onclick="selectUser({'emoji':'👑','label':'Admin','sub':'Accès total','role':'admin','id':'admin','color':'#f0a500','big':true})" style="
-        background:#f0a50018;border:1.5px solid #f0a50044;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:5px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="font-size:32px;line-height:1;margin-bottom:2px;">👑</div>
-        <div style="font-size:13px;font-weight:800;color:#f0a500;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Admin</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;letter-spacing:0.2px;">Accès total</div>
-      </div><div onclick="selectUser({'emoji':'👷','label':'Foreman','sub':'Superviseur','role':'foreman','id':'foreman','color':'#8b5cf6','big':true})" style="
-        background:#8b5cf618;border:1.5px solid #8b5cf644;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:5px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="font-size:32px;line-height:1;margin-bottom:2px;">👷</div>
-        <div style="font-size:13px;font-weight:800;color:#8b5cf6;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Foreman</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;letter-spacing:0.2px;">Superviseur</div>
-      </div><div onclick="selectUser({'emoji':null,'label':'Post 1','sub':'Poste','role':'post','id':'p1','color':'#d97706','postData':{'id':'p1','color':'#d97706','label':'Post 1','pin':'1111'}})" style="
-        background:#d9770618;border:1.5px solid #d9770644;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:4px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="
-          width:46px;height:46px;border-radius:12px;
-          background:#d97706;
-          display:flex;align-items:center;justify-content:center;
-          font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
-          color:#0a0e1a;line-height:1;margin-bottom:2px;">
-          1
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#d97706;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Post 1</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;">Poste</div>
-      </div><div onclick="selectUser({'emoji':null,'label':'Post 2','sub':'Poste','role':'post','id':'p2','color':'#10b981','postData':{'pin':'2222','label':'Post 2','color':'#10b981','id':'p2'}})" style="
-        background:#10b98118;border:1.5px solid #10b98144;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:4px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="
-          width:46px;height:46px;border-radius:12px;
-          background:#10b981;
-          display:flex;align-items:center;justify-content:center;
-          font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
-          color:#0a0e1a;line-height:1;margin-bottom:2px;">
-          2
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#10b981;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Post 2</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;">Poste</div>
-      </div><div onclick="selectUser({'emoji':null,'label':'Post 3','sub':'Poste','role':'post','id':'p3','color':'#3b82f6','postData':{'pin':'3333','label':'Post 3','id':'p3','color':'#3b82f6'}})" style="
-        background:#3b82f618;border:1.5px solid #3b82f644;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:4px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="
-          width:46px;height:46px;border-radius:12px;
-          background:#3b82f6;
-          display:flex;align-items:center;justify-content:center;
-          font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
-          color:#0a0e1a;line-height:1;margin-bottom:2px;">
-          3
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#3b82f6;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Post 3</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;">Poste</div>
-      </div><div onclick="selectUser({'emoji':null,'label':'Post 4','sub':'Poste','role':'post','id':'p4','color':'#ef4444','postData':{'pin':'4444','color':'#ef4444','label':'Post 4','id':'p4'}})" style="
-        background:#ef444418;border:1.5px solid #ef444444;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:4px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="
-          width:46px;height:46px;border-radius:12px;
-          background:#ef4444;
-          display:flex;align-items:center;justify-content:center;
-          font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
-          color:#0a0e1a;line-height:1;margin-bottom:2px;">
-          4
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#ef4444;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Post 4</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;">Poste</div>
-      </div><div onclick="selectUser({'emoji':null,'label':'Post 5','sub':'Poste','role':'post','id':'p5','color':'#8b5cf6','postData':{'color':'#8b5cf6','label':'Post 5','pin':'5555','id':'p5'}})" style="
-        background:#8b5cf618;border:1.5px solid #8b5cf644;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:4px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="
-          width:46px;height:46px;border-radius:12px;
-          background:#8b5cf6;
-          display:flex;align-items:center;justify-content:center;
-          font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
-          color:#0a0e1a;line-height:1;margin-bottom:2px;">
-          5
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#8b5cf6;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Post 5</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;">Poste</div>
-      </div><div onclick="selectUser({'emoji':null,'label':'Post 6','sub':'Poste','role':'post','id':'p6','color':'#06b6d4','postData':{'label':'Post 6','color':'#06b6d4','id':'p6','pin':'6666'}})" style="
-        background:#06b6d418;border:1.5px solid #06b6d444;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:4px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="
-          width:46px;height:46px;border-radius:12px;
-          background:#06b6d4;
-          display:flex;align-items:center;justify-content:center;
-          font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
-          color:#0a0e1a;line-height:1;margin-bottom:2px;">
-          6
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#06b6d4;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Post 6</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;">Poste</div>
-      </div><div onclick="selectUser({'emoji':null,'label':'Post 7','sub':'Poste','role':'post','id':'p7','color':'#f97316','postData':{'label':'Post 7','id':'p7','color':'#f97316','pin':'7777'}})" style="
-        background:#f9731618;border:1.5px solid #f9731644;border-radius:16px;
-        padding:14px 6px 12px;text-align:center;cursor:pointer;
-        display:flex;flex-direction:column;align-items:center;gap:4px;
-        transition:border-color 0.15s,background 0.15s;
-        -webkit-tap-highlight-color:transparent;" ontouchstart="">
-        <div style="
-          width:46px;height:46px;border-radius:12px;
-          background:#f97316;
-          display:flex;align-items:center;justify-content:center;
-          font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
-          color:#0a0e1a;line-height:1;margin-bottom:2px;">
-          7
-        </div>
-        <div style="font-size:12px;font-weight:800;color:#f97316;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">Post 7</div>
-        <div style="font-size:9px;color:var(--muted);font-weight:600;">Poste</div>
-      </div></div>
+    <div id="who-list"></div>
   </div>
 </div>
 
 <!-- ══════════════════════ PIN ══════════════════════ -->
-<div class="screen" id="s-pin">
+<div class="screen active" id="s-pin">
   <div class="pin-wrap">
     <div class="pin-face" id="pin-face">👑</div>
     <div class="pin-name" id="pin-name-lbl">Admin</div>
@@ -494,6 +386,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
     <div class="pin-dots">
       <div class="pin-dot filled" id="pd0"></div><div class="pin-dot filled" id="pd1"></div>
       <div class="pin-dot filled" id="pd2"></div><div class="pin-dot filled" id="pd3"></div>
+      <div class="pin-dot filled" id="pd4"></div><div class="pin-dot filled" id="pd5"></div>
     </div>
     <div class="pin-err" id="pin-err"></div>
     <div class="pin-pad">
@@ -506,10 +399,11 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
       <div class="pin-key" onclick="pk('7')">7</div>
       <div class="pin-key" onclick="pk('8')">8</div>
       <div class="pin-key" onclick="pk('9')">9</div>
-      <div class="pin-key pin-back" onclick="showLogin()">← Back</div>
+      <div class="pin-key pin-back" onclick="pinSubmit()">✔</div>
       <div class="pin-key" onclick="pk('0')">0</div>
       <div class="pin-key pin-back" onclick="pk('del')">⌫</div>
     </div>
+    <div class="pin-qr" onclick="showInstallQR()">📱 Install app · QR code</div>
   </div>
 </div>
 
@@ -580,14 +474,14 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
   <div class="topbar"><div class="tb-left"><div class="kab-logo">AGS</div><div><div class="tb-title">Reports</div><div class="tb-sub" id="c-reports-sub">Overview · Today</div></div></div><div class="tb-badge badge-sealer">SEALER</div></div>
   <!-- Date bar for cashier reports -->
   <div style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;">
-    <button onclick="cashierReportsSetToday()" style="background:var(--green);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;flex-shrink:0;">🟢 Today</button>
-    <button onclick="cashierReportsPrevDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">‹</button>
-    <div style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;overflow:hidden;" onclick="openCashierReportsDatePicker()">
+    <button onclick="cashierReportsSetToday()" style="background:var(--green);color:#fff;border:none;border-radius:calc(20px*var(--rscale,1));padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;flex-shrink:0;">🟢 Today</button>
+    <button onclick="cashierReportsPrevDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">‹</button>
+    <div style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;overflow:hidden;" onclick="openCashierReportsDatePicker()">
       <span style="font-size:13px;">📅</span>
       <span id="cr-date-label-text" style="font-size:13px;font-weight:700;font-family:'Barlow Condensed',sans-serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0.3px;">Today · Fri 18 Sep</span>
       <span style="color:var(--muted);font-size:11px;flex-shrink:0;">▼</span>
     </div>
-    <button onclick="cashierReportsNextDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">›</button>
+    <button onclick="cashierReportsNextDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">›</button>
   </div>
   <div class="scroll" id="c-reports-content"></div>
   <nav class="bnav">
@@ -606,14 +500,14 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
   </div>
   <!-- Foreman date bar -->
   <div style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;">
-    <button onclick="foremanSetToday()" id="f-today-btn" style="background:var(--green);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;flex-shrink:0;">🟢 Today</button>
-    <button onclick="foremanPrevDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">‹</button>
-    <div id="f-date-display" style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;overflow:hidden;" onclick="openForemanDatePicker()">
+    <button onclick="foremanSetToday()" id="f-today-btn" style="background:var(--green);color:#fff;border:none;border-radius:calc(20px*var(--rscale,1));padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;flex-shrink:0;">🟢 Today</button>
+    <button onclick="foremanPrevDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">‹</button>
+    <div id="f-date-display" style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;overflow:hidden;" onclick="openForemanDatePicker()">
       <span style="font-size:13px;">📅</span>
       <span id="f-date-label-text" style="font-size:13px;font-weight:700;font-family:'Barlow Condensed',sans-serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0.3px;"></span>
       <span style="color:var(--muted);font-size:11px;flex-shrink:0;">▼</span>
     </div>
-    <button onclick="foremanNextDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">›</button>
+    <button onclick="foremanNextDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">›</button>
   </div>
   <div class="fchips" id="f-chips">
     <div class="chip active" onclick="setFilter('all',this,'f')">All</div>
@@ -668,36 +562,36 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
   </div>
   <!-- Date bar for admin -->
   <div style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;">
-    <button onclick="adminSetToday()" id="a-today-btn" style="background:var(--green);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;flex-shrink:0;">🟢 Today</button>
-    <button onclick="adminPrevDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">‹</button>
-    <div id="a-date-display" style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;overflow:hidden;" onclick="openAdminDatePicker()">
+    <button onclick="adminSetToday()" id="a-today-btn" style="background:var(--green);color:#fff;border:none;border-radius:calc(20px*var(--rscale,1));padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;flex-shrink:0;">🟢 Today</button>
+    <button onclick="adminPrevDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">‹</button>
+    <div id="a-date-display" style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;overflow:hidden;" onclick="openAdminDatePicker()">
       <span style="font-size:13px;">📅</span>
       <span id="a-date-label-text" style="font-size:13px;font-weight:700;font-family:'Barlow Condensed',sans-serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0.3px;">Today — Fri 18 Sep 2026</span>
       <span style="color:var(--muted);font-size:11px;flex-shrink:0;">▼</span>
     </div>
-    <button onclick="adminNextDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">›</button>
+    <button onclick="adminNextDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">›</button>
   </div>
   <!-- Post filter chips for admin -->
   <div class="fchips" id="a-post-chips" style="border-bottom:none;padding-bottom:4px;"><div class="chip " onclick="setAdminPostFilter('all',this)">👥 All Posts</div><div class="chip " onclick="setAdminPostFilter('p1',this)" style="border-color:#d9770644;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d97706;margin-right:4px;vertical-align:middle;"></span>Post 1</div><div class="chip " onclick="setAdminPostFilter('p2',this)" style="border-color:#10b98144;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#10b981;margin-right:4px;vertical-align:middle;"></span>Post 2</div><div class="chip active" onclick="setAdminPostFilter('p3',this)" style=""><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3b82f6;margin-right:4px;vertical-align:middle;"></span>Post 3</div><div class="chip " onclick="setAdminPostFilter('p4',this)" style="border-color:#ef444444;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef4444;margin-right:4px;vertical-align:middle;"></span>Post 4</div><div class="chip " onclick="setAdminPostFilter('p5',this)" style="border-color:#8b5cf644;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#8b5cf6;margin-right:4px;vertical-align:middle;"></span>Post 5</div><div class="chip " onclick="setAdminPostFilter('p6',this)" style="border-color:#06b6d444;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#06b6d4;margin-right:4px;vertical-align:middle;"></span>Post 6</div><div class="chip " onclick="setAdminPostFilter('p7',this)" style="border-color:#f9731644;"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#f97316;margin-right:4px;vertical-align:middle;"></span>Post 7</div></div>
   <div class="fchips" id="a-chips" style="padding-top:4px;"><div class="chip active" onclick="setFilter('all',this,'a')">All <span style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;">(2)</span></div><div class="chip " onclick="setFilter('started',this,'a')">▶ Started <span style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;">(2)</span></div><div class="chip " onclick="setFilter('finished',this,'a')">✅ Done <span style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;">(0)</span></div><div class="chip " onclick="setFilter('half',this,'a')">⚡ Half <span style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;">(0)</span></div><div class="chip " onclick="setFilter('bashal',this,'a')">🔮 Bashal <span style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:900;">(0)</span></div></div>
   <!-- Load type summary bar -->
-  <div id="a-type-bar" style="display:flex;gap:6px;padding:6px 14px 8px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto;"><div style="display:flex;align-items:center;gap:5px;background:#10b98114;border:1px solid #10b98133;border-radius:8px;padding:4px 10px;white-space:nowrap;">
+  <div id="a-type-bar" style="display:flex;gap:6px;padding:6px 14px 8px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto;"><div style="display:flex;align-items:center;gap:5px;background:#10b98114;border:1px solid #10b98133;border-radius:calc(8px*var(--rscale,1));padding:4px 10px;white-space:nowrap;">
       <span style="font-size:13px;">🚛</span>
       <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:#10b981;">2</span>
       <span style="font-size:10px;font-weight:700;color:#10b981;opacity:0.8;">Shirac</span>
-    </div><div style="display:flex;align-items:center;gap:5px;background:#3b82f614;border:1px solid #3b82f633;border-radius:8px;padding:4px 10px;white-space:nowrap;">
+    </div><div style="display:flex;align-items:center;gap:5px;background:#3b82f614;border:1px solid #3b82f633;border-radius:calc(8px*var(--rscale,1));padding:4px 10px;white-space:nowrap;">
       <span style="font-size:13px;">🚚</span>
       <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:#3b82f6;">0</span>
       <span style="font-size:10px;font-weight:700;color:#3b82f6;opacity:0.8;">B.Shirac</span>
-    </div><div style="display:flex;align-items:center;gap:5px;background:#ef444414;border:1px solid #ef444433;border-radius:8px;padding:4px 10px;white-space:nowrap;">
+    </div><div style="display:flex;align-items:center;gap:5px;background:#ef444414;border:1px solid #ef444433;border-radius:calc(8px*var(--rscale,1));padding:4px 10px;white-space:nowrap;">
       <span style="font-size:13px;">🏗️</span>
       <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:#ef4444;">2</span>
       <span style="font-size:10px;font-weight:700;color:#ef4444;opacity:0.8;">Metal</span>
-    </div><div style="display:flex;align-items:center;gap:5px;background:#e879f914;border:1px solid #e879f933;border-radius:8px;padding:4px 10px;white-space:nowrap;">
+    </div><div style="display:flex;align-items:center;gap:5px;background:#e879f914;border:1px solid #e879f933;border-radius:calc(8px*var(--rscale,1));padding:4px 10px;white-space:nowrap;">
       <span style="font-size:13px;">🔮</span>
       <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:#e879f9;">0</span>
       <span style="font-size:10px;font-weight:700;color:#e879f9;opacity:0.8;">Bashal</span>
-    </div><div style="display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:4px 10px;white-space:nowrap;margin-left:auto;">
+    </div><div style="display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:calc(8px*var(--rscale,1));padding:4px 10px;white-space:nowrap;margin-left:auto;">
       <span style="font-size:10px;font-weight:700;color:var(--muted);">TOTAL</span>
       <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--text);">4</span>
     </div></div>
@@ -715,7 +609,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
           <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
             <div style="font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:900;letter-spacing:0.5px;flex-shrink:0;">127D71</div>
             <span class="post-pill" style="flex-shrink:0;">Post 3</span>
-            <span style="display:inline-block;background:rgba(16,185,129,0.2);color:var(--green);border:1px solid rgba(16,185,129,0.4);border-radius:5px;padding:1px 7px;font-size:9px;font-weight:800;letter-spacing:0.5px;margin-left:6px;animation:pulse 1.5s infinite;">🆕 NEW</span>
+            <span style="display:inline-block;background:rgba(16,185,129,0.2);color:var(--green);border:1px solid rgba(16,185,129,0.4);border-radius:calc(5px*var(--rscale,1));padding:1px 7px;font-size:9px;font-weight:800;letter-spacing:0.5px;margin-left:6px;animation:pulse 1.5s infinite;">🆕 NEW</span>
             
           </div>
           <span class="s-badge s-started" style="flex-shrink:0;">▶ Started</span>
@@ -775,14 +669,14 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
   </div></div>
   <!-- Date bar for reports -->
   <div style="display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;">
-    <button onclick="reportsSetToday()" style="background:var(--green);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;flex-shrink:0;">🟢 Today</button>
-    <button onclick="reportsPrevDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">‹</button>
-    <div style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;overflow:hidden;" onclick="openReportsDatePicker()">
+    <button onclick="reportsSetToday()" style="background:var(--green);color:#fff;border:none;border-radius:calc(20px*var(--rscale,1));padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;flex-shrink:0;">🟢 Today</button>
+    <button onclick="reportsPrevDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">‹</button>
+    <div style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-width:0;overflow:hidden;" onclick="openReportsDatePicker()">
       <span style="font-size:13px;">📅</span>
       <span id="r-date-label-text" style="font-size:13px;font-weight:700;font-family:'Barlow Condensed',sans-serif;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0.3px;">Today · Fri 18 Sep</span>
       <span style="color:var(--muted);font-size:11px;flex-shrink:0;">▼</span>
     </div>
-    <button onclick="reportsNextDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:20px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">›</button>
+    <button onclick="reportsNextDay()" style="background:rgba(255,255,255,0.06);color:var(--muted);border:1px solid var(--border);border-radius:calc(20px*var(--rscale,1));padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0;">›</button>
   </div>
   <div class="scroll" id="a-reports-content"></div>
   <nav class="bnav">
@@ -820,7 +714,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
       <div style="display:flex;flex-wrap:wrap;gap:7px;min-height:28px;"><div style="font-size:12px;color:var(--muted);">Aucun arrimeur ajouté.</div></div>
       <div style="display:flex;gap:8px;">
         <input id="new-arrimeur-input" class="form-input" placeholder="Nom de l'arrimeur…" autocomplete="off" style="flex:1;padding:9px 12px;font-size:13px;" onkeydown="if(event.key==='Enter')addArrimeur()">
-        <button onclick="addArrimeur()" style="background:var(--teal);color:#0a0e1a;border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Barlow',sans-serif;white-space:nowrap;">+ Ajouter</button>
+        <button onclick="addArrimeur()" style="background:var(--teal);color:#0a0e1a;border:none;border-radius:calc(9px*var(--rscale,1));padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Barlow',sans-serif;white-space:nowrap;">+ Ajouter</button>
       </div>
     </div></div>
     <div class="section-divider">🏗️ Work Posts (7)</div>
@@ -931,10 +825,10 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
         </div>
       </div>
       <div style="display:flex;gap:7px;">
-        <button onclick="shareViaWhatsApp()" style="flex:1;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.3);color:#25d366;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
+        <button onclick="shareViaWhatsApp()" style="flex:1;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.3);color:#25d366;border-radius:calc(9px*var(--rscale,1));padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
           📱 Share via WhatsApp
         </button>
-        <button onclick="copyAppLink()" style="flex:1;background:var(--blue2);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:9px;padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
+        <button onclick="copyAppLink()" style="flex:1;background:var(--blue2);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:calc(9px*var(--rscale,1));padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
           🔗 Copy Link
         </button>
       </div>
@@ -957,7 +851,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
         <div class="manage-sub">Blocks all non-admin users from adding new trucks</div>
       </div>
       <div class="manage-acts">
-        <span style="font-size:10px;font-weight:800;letter-spacing:0.5px;padding:4px 10px;border-radius:20px;background:rgba(16,185,129,0.15);color:var(--green);margin-right:6px;">ACTIVE</span>
+        <span style="font-size:10px;font-weight:800;letter-spacing:0.5px;padding:4px 10px;border-radius:calc(20px*var(--rscale,1));background:rgba(16,185,129,0.15);color:var(--green);margin-right:6px;">ACTIVE</span>
         <div class="m-btn m-btn-perm" onclick="toggleSuspend()">🚫 Suspend</div>
       </div>
     </div></div>
@@ -1066,7 +960,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
     <div class="form-group">
       <label class="form-label" id="pin-change-label">New PIN (4 digits)</label>
       <div style="position:relative;">
-        <input class="form-input" id="new-pin-val" type="password" placeholder="e.g. 1234" maxlength="4" inputmode="numeric">
+        <input class="form-input" id="new-pin-val" type="password" placeholder="4 to 6 digits" maxlength="6" inputmode="numeric">
         <span onclick="togglePinVisibility()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;" id="pin-eye">👁</span>
       </div>
     </div>
@@ -1081,7 +975,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
   <div class="modal">
     <div class="modal-handle"></div>
     <div class="modal-title">📤 Share Daily Report</div>
-    <div style="max-height:300px;overflow:auto;border:1px solid var(--border);border-radius:10px;margin-bottom:14px;">
+    <div style="max-height:300px;overflow:auto;border:1px solid var(--border);border-radius:calc(10px*var(--rscale,1));margin-bottom:14px;">
       <canvas id="report-canvas" style="width:100%;display:block;"></canvas>
     </div>
     <button class="btn-pri" onclick="downloadReportImage()" style="margin-bottom:8px;">📥 Download Image</button>
@@ -1142,6 +1036,17 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);}
 </div>
 
 <script>
+// ── MULTI-COMPANY (same system as the Hask app) ──
+// 'haaa' = original company, keeps the ORIGINAL data paths. Others live under companies/{id}/...
+const LEGACY_COMPANY = 'haaa';
+const BUILTIN_COMPANIES = [{ id:'haaa', name:'WKABE', sub:'Hask Services — Djibouti' }];
+let COMPANY = null;
+try { const j = JSON.parse(sessionStorage.getItem('agash_company_json') || 'null'); COMPANY = (j && j.id) ? j : null; } catch(e) {}
+const IS_LEGACY = !COMPANY || COMPANY.id === LEGACY_COMPANY;
+const _cid = () => COMPANY ? COMPANY.id : LEGACY_COMPANY;
+const _cname = () => COMPANY ? COMPANY.name : 'WKABE';
+function COL(name) { return IS_LEGACY ? db.collection(name) : db.collection('companies').doc(COMPANY.id).collection(name); }
+function _lsk(k) { return IS_LEGACY ? k : k + '_' + COMPANY.id; }
 // ══════════════════════════════════════════════════════════
 // CONSTANTS & DATA
 // ══════════════════════════════════════════════════════════
@@ -1178,6 +1083,8 @@ const DEFAULT_CONFIG = {
     {id:'p7', label:'Post 7', pin:'7777', color:'#f97316'},
   ]
 };
+
+if (!IS_LEGACY) { DEFAULT_CONFIG.apin = ''; DEFAULT_CONFIG.foreman.pin = ''; DEFAULT_CONFIG.posts.forEach(p => p.pin = ''); }
 
 // ══════════════════════════════════════════════════════════
 // CONFIG AUDIT TRAIL — every legit write stamps _meta + _history on the
@@ -1298,8 +1205,8 @@ function initFirebase() {
     db = null;
     const statusEl = document.getElementById('login-sub-status');
     if (statusEl) statusEl.textContent = 'Agash · Djibouti · Offline';
-    try { _trucks = JSON.parse(localStorage.getItem('kab_trucks_v2') || '[]'); } catch(_e) {}
-    try { _config = JSON.parse(localStorage.getItem('kab_config_v2') || 'null'); } catch(_e) {}
+    try { _trucks = JSON.parse(localStorage.getItem(_lsk('kab_trucks_v2')) || '[]'); } catch(_e) {}
+    try { _config = JSON.parse(localStorage.getItem(_lsk('kab_config_v2')) || 'null'); } catch(_e) {}
   }
 }
 
@@ -1320,7 +1227,7 @@ function _markReady(key) {
 function listenTrucks() {
   if (!db) return;
   if (_unsubTrucks) _unsubTrucks();
-  _unsubTrucks = db.collection('kab_trucks').orderBy('ts','desc')
+  _unsubTrucks = COL('kab_trucks').orderBy('ts','desc')
     .onSnapshot({ includeMetadataChanges: true }, snap => {
       _trucks = snap.docs.map(d => ({ id: d.id, ...d.data(), _pending: d.metadata.hasPendingWrites }));
       _pendingCount = _trucks.filter(t => t._pending).length;
@@ -1345,7 +1252,7 @@ function listenKabIncoming() {
   if (!db) return;
   if (_unsubKabIncoming) _unsubKabIncoming();
   // Non-critical — doesn't block Live status
-  _unsubKabIncoming = db.collection('kab_incoming').onSnapshot(snap => {
+  _unsubKabIncoming = COL('kab_incoming').onSnapshot(snap => {
     _kabIncoming = {};
     snap.forEach(d => { _kabIncoming[d.id] = d.data(); });
     _lastSyncTs = Date.now();
@@ -1366,7 +1273,7 @@ function listenKabIncoming() {
 function listenConfig() {
   if (!db) return;
   if (_unsubConfig) _unsubConfig();
-  _unsubConfig = db.collection('kab_config').doc('main').onSnapshot(async snap => {
+  _unsubConfig = COL('kab_config').doc('main').onSnapshot(async snap => {
     if (snap.exists) {
       if (snap.metadata.fromCache && _configFromServer && !snap.metadata.hasPendingWrites) {
         // Stale local-cache echo after we already have the server copy — ignore it,
@@ -1376,7 +1283,7 @@ function listenConfig() {
         _config = snap.data();
         if (!snap.metadata.fromCache) {
           _configFromServer = true;
-          try { localStorage.setItem('kab_config_v2', JSON.stringify(_config)); } catch(e) {}
+          try { localStorage.setItem(_lsk('kab_config_v2'), JSON.stringify(_config)); } catch(e) {}
         }
       }
     } else if (!snap.metadata.fromCache) {
@@ -1391,7 +1298,7 @@ function listenConfig() {
       const def = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
       try {
         _config = await db.runTransaction(async (t) => {
-          const ref = db.collection('kab_config').doc('main');
+          const ref = COL('kab_config').doc('main');
           const cur = await t.get(ref);
           if (cur.exists) return cur.data();
           stampConfig(def, '', 'BOOTSTRAP-DEFAULTS');
@@ -1403,7 +1310,7 @@ function listenConfig() {
       // Offline/cache-only and we have nothing yet: fall back to the
       // local backup copy (or defaults) WITHOUT writing anything to
       // Firestore. The real doc will load as soon as we're back online.
-      try { _config = JSON.parse(localStorage.getItem('kab_config_v2') || 'null') || JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
+      try { _config = JSON.parse(localStorage.getItem(_lsk('kab_config_v2')) || 'null') || JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
       catch(e) { _config = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
     }
     _markReady('config');
@@ -1424,7 +1331,7 @@ function loadConfig() {
   let c;
   if (_config) c = JSON.parse(JSON.stringify(_config));
   else {
-    try { c = JSON.parse(localStorage.getItem('kab_config_v2') || 'null') || JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
+    try { c = JSON.parse(localStorage.getItem(_lsk('kab_config_v2')) || 'null') || JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
     catch(e) { c = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); }
   }
   if (typeof c.addingSuspended === 'undefined') c.addingSuspended = false;
@@ -1439,13 +1346,13 @@ async function saveConfig(c) {
   _config = c;
   if (db) {
     try {
-      await db.collection('kab_config').doc('main').set(c);
+      await COL('kab_config').doc('main').set(c);
     } catch(e) {
       console.warn('saveConfig Firestore error:', e);
     }
   }
   // localStorage as offline fallback only
-  try { localStorage.setItem('kab_config_v2', JSON.stringify(c)); } catch(e) {}
+  try { localStorage.setItem(_lsk('kab_config_v2'), JSON.stringify(c)); } catch(e) {}
 }
 
 // ── Safe config mutation ──────────────────────────────────────────────────
@@ -1466,7 +1373,7 @@ async function updateConfig(mutatorFn) {
     await saveConfig(c);
     return c;
   }
-  const ref = db.collection('kab_config').doc('main');
+  const ref = COL('kab_config').doc('main');
   let result;
   try {
     const tx = db.runTransaction(async (t) => {
@@ -1492,7 +1399,7 @@ async function updateConfig(mutatorFn) {
   }
   _config = result;
   _configFromServer = true;
-  try { localStorage.setItem('kab_config_v2', JSON.stringify(result)); } catch(e) {}
+  try { localStorage.setItem(_lsk('kab_config_v2'), JSON.stringify(result)); } catch(e) {}
   return result;
 }
 window.addEventListener('unhandledrejection', function(ev) {
@@ -1505,21 +1412,21 @@ function loadTrucks() {
 
 async function saveTrucks(arr) {
   _trucks = arr;
-  localStorage.setItem('kab_trucks_v2', JSON.stringify(arr));
+  localStorage.setItem(_lsk('kab_trucks_v2'), JSON.stringify(arr));
 }
 
 async function firestoreSaveTruck(truck) {
   if (!db) return;
-  try { await db.collection('kab_trucks').doc(truck.id).set(truck); }
+  try { await COL('kab_trucks').doc(truck.id).set(truck); }
   catch(e) { console.warn('firestoreSaveTruck error:', e); }
 }
 
 async function firestoreDeleteTruck(id) {
   _trucks = _trucks.filter(t => t.id !== id);
-  localStorage.setItem('kab_trucks_v2', JSON.stringify(_trucks));
+  localStorage.setItem(_lsk('kab_trucks_v2'), JSON.stringify(_trucks));
   if (!db) return;
   try {
-    await db.collection('kab_trucks').doc(id).delete();
+    await COL('kab_trucks').doc(id).delete();
     await removeHSKNotification(id);
   }
   catch(e) { console.warn('firestoreDeleteTruck error:', e); }
@@ -1528,9 +1435,9 @@ async function firestoreDeleteTruck(id) {
 async function firestoreUpdateTruck(id, fields) {
   const idx = _trucks.findIndex(t => t.id === id);
   if (idx > -1) _trucks[idx] = { ..._trucks[idx], ...fields };
-  localStorage.setItem('kab_trucks_v2', JSON.stringify(_trucks));
+  localStorage.setItem(_lsk('kab_trucks_v2'), JSON.stringify(_trucks));
   if (!db) return;
-  try { await db.collection('kab_trucks').doc(id).update(fields); }
+  try { await COL('kab_trucks').doc(id).update(fields); }
   catch(e) { console.warn('firestoreUpdateTruck error:', e); }
 }
 
@@ -1549,7 +1456,7 @@ window.toggleCollected = function(id) {
 async function notifyHSK(truck) {
   if (!db) return;
   try {
-    await db.collection('kab_trucks').doc(truck.id).set({
+    await COL('kab_trucks').doc(truck.id).set({
       plate:     truck.plate,
       type:      truck.type,
       status:    truck.status,
@@ -1566,7 +1473,7 @@ async function notifyHSK(truck) {
 // Remove from kab_trucks when truck is deleted
 async function removeHSKNotification(id) {
   if (!db) return;
-  try { await db.collection('kab_trucks').doc(id).delete(); }
+  try { await COL('kab_trucks').doc(id).delete(); }
   catch(e) { console.warn('removeHSKNotification error:', e); }
 }
 
@@ -1608,6 +1515,7 @@ document.querySelectorAll('.overlay').forEach(o=>{
 // LOGIN
 // ══════════════════════════════════════════════════════════
 function buildLoginScreen() {
+  return; // PIN-only login: the names list is no longer shown
   const cfg = loadConfig();
   const list = document.getElementById('who-list');
   const roles = [
@@ -1621,7 +1529,7 @@ function buildLoginScreen() {
     if (r.big) {
       // Admin & Foreman: elevated tile with emoji
       return `<div onclick="selectUser(${safeR})" style="
-        background:${r.color}18;border:1.5px solid ${r.color}44;border-radius:16px;
+        background:${r.color}18;border:1.5px solid ${r.color}44;border-radius:calc(16px*var(--rscale,1));
         padding:14px 6px 12px;text-align:center;cursor:pointer;
         display:flex;flex-direction:column;align-items:center;gap:5px;
         transition:border-color 0.15s,background 0.15s;
@@ -1634,13 +1542,13 @@ function buildLoginScreen() {
       // Posts: big colored number tile
       const num = r.label.replace(/\D/g,'') || r.label;
       return `<div onclick="selectUser(${safeR})" style="
-        background:${r.color}18;border:1.5px solid ${r.color}44;border-radius:16px;
+        background:${r.color}18;border:1.5px solid ${r.color}44;border-radius:calc(16px*var(--rscale,1));
         padding:14px 6px 12px;text-align:center;cursor:pointer;
         display:flex;flex-direction:column;align-items:center;gap:4px;
         transition:border-color 0.15s,background 0.15s;
         -webkit-tap-highlight-color:transparent;" ontouchstart="">
         <div style="
-          width:46px;height:46px;border-radius:12px;
+          width:46px;height:46px;border-radius:calc(12px*var(--rscale,1));
           background:${r.color};
           display:flex;align-items:center;justify-content:center;
           font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;
@@ -1665,69 +1573,164 @@ function selectUser(r) {
   showScreen('s-pin');
 }
 
+let _pinIndex = [], _bad = 0, _lockUntil = 0, _checking = false;
+const _pinMsg = (t, loading) => { const e = document.getElementById('pin-err'); if (!e) return; if (loading) { e.style.color = '#22c55e'; e.innerHTML = '<span class="pin-spin"></span>' + t; } else { e.style.color = ''; e.textContent = t; } };
+function _dots(on) { for (let i = 0; i < 6; i++) { const d = document.getElementById('pd' + i); if (d) { d.classList.toggle('ok', !!on); d.classList.toggle('filled', on ? true : i < pinBuffer.length); } } }
+function updatePinDots() { _dots(false); }
+function _cachedCompanies() { let extra = []; try { extra = JSON.parse(localStorage.getItem('agash_companies_cache') || '[]'); } catch(e) {} const m = {}; BUILTIN_COMPANIES.concat(extra).forEach(c => { if (c && c.id) m[c.id] = c; }); return Object.values(m); }
+async function _loadCompanies() { try { const s = await db.collection('appConfig').doc('companies').get(); localStorage.setItem('agash_companies_cache', JSON.stringify(s.exists ? (s.data().list || []) : [])); } catch(e) {} }
+async function _cfgOf(c) {
+  const ref = c.id === LEGACY_COMPANY ? db.collection('kab_config').doc('main') : db.collection('companies').doc(c.id).collection('kab_config').doc('main');
+  try { const sn = await ref.get(); return sn.exists ? sn.data() : null; } catch(e) { return null; }
+}
+function _cfgPins(c, cfg) {
+  const out = []; if (!cfg) return out;
+  if (cfg.apin) out.push({ c, pin: String(cfg.apin), r: { emoji:'👑', label:'Admin', sub:'Accès total', role:'admin', id:'admin', color:'#f0a500', big:true } });
+  if (cfg.foreman && cfg.foreman.pin) out.push({ c, pin: String(cfg.foreman.pin), r: { emoji:'👷', label:(cfg.foreman.name || 'Foreman'), sub:'Superviseur', role:'foreman', id:'foreman', color:'#8b5cf6', big:true } });
+  (cfg.posts || []).forEach(p => { if (p.pin) out.push({ c, pin: String(p.pin), r: { emoji:null, label:p.label, sub:'Poste', role:'post', id:p.id, color:p.color, postData:p } }); });
+  return out;
+}
+async function loadPinIndex() {
+  try { await _loadCompanies(); const all = []; for (const c of _cachedCompanies()) all.push(..._cfgPins(c, await _cfgOf(c))); _pinIndex = all; } catch(e) {}
+}
+function showLock() {
+  currentUser = null; pinBuffer = ''; _dots(false);
+  document.getElementById('pin-face').textContent = '🔒';
+  document.getElementById('pin-name-lbl').textContent = COMPANY ? COMPANY.name : 'Enter your PIN';
+  document.getElementById('pin-role-lbl').textContent = 'Type your PIN (4 to 6 digits)';
+  _pinMsg(''); showScreen('s-pin'); loadPinIndex();
+}
 function pk(val) {
-  if (val === 'del') { pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); return; }
-  if (pinBuffer.length >= 4) return;
-  pinBuffer += val;
-  updatePinDots();
-  if (pinBuffer.length === 4) setTimeout(checkPin, 150);
-}
-
-function updatePinDots() {
-  for (let i=0;i<4;i++) document.getElementById('pd'+i).classList.toggle('filled', i < pinBuffer.length);
-}
-
-function checkPin() {
-  // If Firebase config hasn't loaded yet, wait for it — never check against defaults.
-  // This is the same pattern as HSK: cloud PINs are authoritative, defaults are never used for login.
-  if (!_config) {
-    document.getElementById('pin-err').textContent = '⏳ Connecting…';
-    const savedBuffer = pinBuffer;
-    pinBuffer = ''; updatePinDots();
-    let retries = 0;
-    const wait = setInterval(function() {
-      retries++;
-      if (_config || retries > 10) {
-        clearInterval(wait);
-        document.getElementById('pin-err').textContent = '';
-        if (!_config) {
-          // Still no config after ~4s — warn and abort
-          document.getElementById('pin-err').textContent = '⚠️ No connection — try again';
-          setTimeout(() => { document.getElementById('pin-err').textContent = ''; }, 2500);
-          return;
-        }
-        pinBuffer = savedBuffer;
-        updatePinDots();
-        _doCheckPin();
-      }
-    }, 400);
-    return;
+  if (_checking) return;
+  if (val === 'del') { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); return; }
+  if (pinBuffer.length >= 6) return;
+  pinBuffer += val; updatePinDots();
+  if (pinBuffer.length === 6) { setTimeout(submitPin, 100); return; }
+  if (pinBuffer.length >= 4) {   // 4- and 5-digit PINs log in at once unless a longer PIN starts with the same digits
+    const exact = _pinIndex.filter(x => x.pin === pinBuffer);
+    const longer = _pinIndex.some(x => x.pin.length > pinBuffer.length && x.pin.startsWith(pinBuffer));
+    if (exact.length === 1 && !longer) setTimeout(submitPin, 150);
   }
-  _doCheckPin();
 }
-
-function _doCheckPin() {
-  const cfg = loadConfig();
-  const r   = pinTarget;
-  let correct = '';
-  if      (r.role === 'admin')   correct = cfg.apin;
-  else if (r.role === 'foreman') correct = cfg.foreman.pin;
-  else if (r.role === 'post') {
-    const p = cfg.posts.find(p => p.id === r.id);
-    correct = p ? p.pin : '';
-  }
-  if (pinBuffer === correct) {
+function pinSubmit() { if (pinBuffer.length >= 4) submitPin(); else _pinMsg('PIN is at least 4 digits'); }
+async function submitPin() {
+  if (_checking) return;
+  const pin = pinBuffer; pinBuffer = '';
+  if (Date.now() < _lockUntil) { _dots(false); return _pinMsg('🔒 Too many tries. Wait ' + Math.ceil((_lockUntil - Date.now()) / 1000) + 's'); }
+  _checking = true; _dots(true); _pinMsg('Checking…', true);
+  try {
+    await _loadCompanies();
+    const all = []; for (const c of _cachedCompanies()) all.push(..._cfgPins(c, await _cfgOf(c)));
+    _pinIndex = all;
+    const matches = all.filter(x => x.pin === pin);
+    if (matches.length === 0) { _bad++; if (_bad >= 5) { _bad = 0; _lockUntil = Date.now() + 60000; _pinMsg('🔒 Too many tries. Wait 60s'); } else _pinMsg('❌ Wrong PIN'); _dots(false); return; }
+    if (matches.length > 1) { _dots(false); return _pinMsg('⚠️ This PIN is used twice. Ask the owner for a new PIN.'); }
+    _bad = 0; _pinMsg('Opening your account…', true);
+    const { c, r } = matches[0];
+    if (c.id !== _cid() || !COMPANY) {
+      try { sessionStorage.setItem('agash_company_json', JSON.stringify(c)); sessionStorage.setItem('agash_autologin', JSON.stringify({ role: r.role, id: r.id })); } catch(e) {}
+      location.reload(); return;
+    }
     currentUser = { ...r, name: r.label };
     loginSuccess();
-  } else {
-    document.getElementById('pin-err').textContent = '❌ Wrong PIN — try again';
-    pinBuffer = '';
-    updatePinDots();
+  } catch(e) { _dots(false); _pinMsg('⚠️ Connection problem. Try again.'); }
+  finally { _checking = false; if (!document.getElementById('pin-err').querySelector('.pin-spin')) _dots(false); }
+}
+function _waitConfig() { return new Promise(res => { let n = 0; const iv = setInterval(() => { if (_config || ++n > 50) { clearInterval(iv); res(); } }, 150); }); }
+async function startLock() {
+  let al = null; try { al = JSON.parse(sessionStorage.getItem('agash_autologin') || 'null'); sessionStorage.removeItem('agash_autologin'); } catch(e) {}
+  showLock();
+  if (al && COMPANY) {
+    _dots(true); _pinMsg('Opening your account…', true);
+    await _waitConfig();
+    const hit = _cfgPins(COMPANY, loadConfig()).find(x => x.r.role === al.role && x.r.id === al.id);
+    if (hit) { currentUser = { ...hit.r, name: hit.r.label }; _dots(false); loginSuccess(); } else { _dots(false); _pinMsg(''); }
   }
+}
+window.switchCompany = function() { try { sessionStorage.removeItem('agash_company_json'); sessionStorage.removeItem('agash_autologin'); } catch(e) {} location.reload(); };
+
+// ── OWNER CONSOLE HOOKS: presence, error log, company suspension, big name ──
+const SESSION_ID = 'ag' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+let _hbTimer = null;
+function beat() { try { if (!currentUser || !db) return; db.collection('presence').doc(SESSION_ID).set({ company:_cid(), companyName:_cname(), user:currentUser.label || currentUser.name, role:'Agash · ' + currentUser.role, device:((navigator.userAgent.match(/\(([^)]+)\)/) || [])[1] || '').slice(0, 60), lastSeen:Date.now(), online:true }).catch(() => {}); } catch(e) {} }
+function startPresence() { beat(); clearInterval(_hbTimer); _hbTimer = setInterval(beat, 60000); }
+function stopPresence() { clearInterval(_hbTimer); try { if (db) db.collection('presence').doc(SESSION_ID).set({ online:false, lastSeen:Date.now(), company:_cid() }, { merge:true }).catch(() => {}); } catch(e) {} }
+let _errN = 0, _errLast = 0;
+function logErr(msg, src) { const n = Date.now(); if (_errN >= 20 || n - _errLast < 5000 || !db) return; _errN++; _errLast = n; try { db.collection('errorLogs').doc(SESSION_ID + '_' + _errN).set({ company:_cid(), companyName:_cname(), user:currentUser ? (currentUser.label || currentUser.name) : '(not logged in)', msg:String(msg).slice(0, 300), src:'Agash ' + String(src || '').slice(0, 100), ts:n }).catch(() => {}); } catch(e) {} }
+window.addEventListener('error', e => logErr(e.message, (e.filename || '').split('/').pop() + ':' + (e.lineno || '')));
+window.addEventListener('unhandledrejection', e => logErr((e.reason && (e.reason.message || e.reason)) || 'rejection', 'promise'));
+
+// ── COMPANY LOOK (colors / corners chosen in the Owner Console; Agash has its own look) ──
+
+function _coInitials(n) { const w = String(n).replace(/[^A-Za-z0-9\u00C0-\u024F\u0600-\u06FF ]/g, '').split(/\s+/).filter(Boolean); return (w.map(x => x[0]).join('').slice(0, 3) || String(n).slice(0, 2)).toUpperCase(); }
+function fillCoRibbon() {
+  try {
+    const name = COMPANY ? COMPANY.name : 'WKABE', fs = name.length <= 10 ? 24 : name.length <= 18 ? 20 : name.length <= 28 ? 17 : 15;
+    const sub = 'Agash' + (COMPANY && COMPANY.sub ? ' · ' + COMPANY.sub : '');
+    document.querySelectorAll('.co-ribbon').forEach(r => {
+      r.querySelector('.co-mono').textContent = _coInitials(name);
+      const n = r.querySelector('.co-name'); n.textContent = name; n.style.fontSize = fs + 'px';
+      r.querySelector('.co-sub').textContent = sub;
+    });
+  } catch(e) {}
+}
+function installCoRibbons() {
+  document.querySelectorAll('.topbar').forEach(tb => {
+    if (tb.previousElementSibling && tb.previousElementSibling.classList.contains('co-ribbon')) return;
+    const r = document.createElement('div'); r.className = 'co-ribbon';
+    r.innerHTML = '<div class="co-mono"></div><div class="co-txt"><div class="co-name"></div><div class="co-sub"></div></div><button class="co-qr" onclick="showInstallQR()" title="Install app (QR code)" aria-label="Install app (QR code)">📱</button>';
+    tb.parentNode.insertBefore(r, tb);
+  });
+  fillCoRibbon();
+}
+function applyCompanyLook(t) {
+  try {
+    const r = document.documentElement.style, meta = document.querySelector('meta[name="theme-color"]');
+    ['--bg','--surface','--card','--card2','--accent','--accent2','--gold','--gold2','--rscale'].forEach(k => r.removeProperty(k));
+    const v = t && t.vars;
+    if (v) {
+      const h = v.accent.replace('#',''), rgb = [0,2,4].map(i => parseInt(h.substr(i,2),16)).join(',');
+      r.setProperty('--bg', v.bg); r.setProperty('--surface', v.bg2); r.setProperty('--card', v.card); r.setProperty('--card2', v.card2);
+      r.setProperty('--accent', v.accent); r.setProperty('--accent2', v.accent2); r.setProperty('--gold', v.accent); r.setProperty('--gold2', 'rgba(' + rgb + ',0.15)');
+    }
+    if (meta) meta.setAttribute('content', v ? v.bg : '#0a0e1a');
+    if (t && t.rs != null) r.setProperty('--rscale', String(t.rs));
+  } catch(e) {}
+}
+function _lookKey() { return _cid() + '__agash'; }
+function _applyCachedLook() { try { const j = localStorage.getItem('look_' + _lookKey()); if (j) applyCompanyLook(JSON.parse(j)); } catch(e) {} }
+function watchCompanyLook() {
+  try { if (!db) return; db.collection('appConfig').doc('companyThemes').onSnapshot(sn => {
+    const t = sn.exists ? (sn.data()[_lookKey()] || null) : null;
+    try { t ? localStorage.setItem('look_' + _lookKey(), JSON.stringify(t)) : localStorage.removeItem('look_' + _lookKey()); } catch(e) {}
+    applyCompanyLook(t);
+  }, () => {}); } catch(e) {}
+}
+_applyCachedLook();
+function watchCompanyStatus() {
+  try { if (!db || !COMPANY) return; db.collection('appConfig').doc('companyStatus').onSnapshot(sn => {
+    const st = sn.exists ? sn.data()[COMPANY.id + '__agash'] : null, ov = document.getElementById('suspendedOverlay');
+    if (st && st.suspended) { document.getElementById('suspendedMsg').textContent = st.message || 'This company account is suspended. Contact the administrator.'; ov.style.display = 'flex'; } else ov.style.display = 'none';
+  }, () => {}); } catch(e) {}
+}
+function decorateTopbars(who) {
+  document.querySelectorAll('.topbar').forEach(tb => {
+    const tl = tb.querySelector('.tb-left > div:last-child');
+    if (tl && !tl.querySelector('.tb-company')) { const c = document.createElement('div'); c.className = 'tb-company'; tl.insertBefore(c, tl.firstChild); }
+    tb.querySelectorAll('.tb-company').forEach(e => e.textContent = _cname());
+  });
+  ['s-worker', 's-cashier', 's-foreman', 's-admin'].forEach(id => {
+    const sc = document.getElementById(id), tb = sc && sc.querySelector('.topbar'); if (!tb) return;
+    let w = tb.querySelector('.tb-who');
+    if (!w) { w = document.createElement('div'); w.className = 'tb-who'; const r = tb.querySelector('.tb-right'); if (r) r.insertBefore(w, r.firstChild); else tb.appendChild(w); }
+    w.textContent = who; w.style.fontSize = who.length > 12 ? '15px' : who.length > 8 ? '19px' : '24px';
+  });
 }
 
 function loginSuccess() {
   const role = currentUser.role;
+  startPresence();
+  decorateTopbars(role === 'admin' ? 'ADMIN' : role === 'foreman' ? (currentUser.label || 'FOREMAN') : (currentUser.label || currentUser.name || ''));
   const today = getTodayWorkDay();
   // Update day labels
   const dayLabel = formatWorkDayLabel(today);
@@ -1757,8 +1760,8 @@ function loginSuccess() {
   }
 }
 
-function showLogin() { currentUser=null; pinBuffer=''; buildLoginScreen(); showScreen('s-login'); }
-function logout()    { showLogin(); }
+function showLogin() { currentUser=null; pinBuffer=''; showLock(); }
+function logout()    { try { stopPresence(); } catch(e) {} switchCompany(); }
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -1805,7 +1808,7 @@ function buildArrimeursChips(selected) {
     const active = sel.has(n);
     return `<div id="arc-${CSS.escape(n)}" onclick="toggleArrimeur('${n.replace(/'/g,"\\'")}',this)"
       style="
-        padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;
+        padding:5px 12px;border-radius:calc(20px*var(--rscale,1));font-size:12px;font-weight:700;cursor:pointer;
         border:1.5px solid ${active ? 'var(--teal)' : 'var(--border)'};
         background:${active ? 'rgba(6,182,212,0.15)' : 'rgba(255,255,255,0.04)'};
         color:${active ? 'var(--teal)' : 'var(--muted)'};
@@ -1942,9 +1945,9 @@ function renderTruckList(trucks, elId, canEdit, canDelete) {
       if (isPostWorker && t.status !== 'finished') acts.push(`<button class="tc-btn btn-finish" onclick="quickFinish('${t.id}')">✅ Finish</button>`);
       if (isForeman) acts.push(`<button class="tc-btn btn-collect ${t.collected?'on':''}" onclick="toggleCollected('${t.id}')">${t.collected ? '👍 Collected' : '👍 Mark Collected'}</button>`);
       if (canDelete) acts.push(`<button class="tc-btn btn-del" onclick="deleteTruck('${t.id}')">🗑️</button>`);
-      const newBadge = isNewest ? `<span style="display:inline-block;background:rgba(16,185,129,0.2);color:var(--green);border:1px solid rgba(16,185,129,0.4);border-radius:5px;padding:1px 7px;font-size:9px;font-weight:800;letter-spacing:0.5px;margin-left:6px;animation:pulse 1.5s infinite;">🆕 NEW</span>` : '';
-      const pendingBadge = t._pending ? `<span style="display:inline-block;background:rgba(240,165,0,0.15);color:var(--gold);border:1px solid rgba(240,165,0,0.35);border-radius:5px;padding:1px 7px;font-size:9px;font-weight:800;letter-spacing:0.5px;margin-left:6px;">⏳ Not synced yet</span>` : '';
-      const collectedBadge = (!isForeman && t.collected) ? `<span style="display:inline-block;background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.35);border-radius:5px;padding:1px 7px;font-size:9px;font-weight:800;letter-spacing:0.5px;margin-left:6px;">👍 Collected</span>` : '';
+      const newBadge = isNewest ? `<span style="display:inline-block;background:rgba(16,185,129,0.2);color:var(--green);border:1px solid rgba(16,185,129,0.4);border-radius:calc(5px*var(--rscale,1));padding:1px 7px;font-size:9px;font-weight:800;letter-spacing:0.5px;margin-left:6px;animation:pulse 1.5s infinite;">🆕 NEW</span>` : '';
+      const pendingBadge = t._pending ? `<span style="display:inline-block;background:rgba(240,165,0,0.15);color:var(--gold);border:1px solid rgba(240,165,0,0.35);border-radius:calc(5px*var(--rscale,1));padding:1px 7px;font-size:9px;font-weight:800;letter-spacing:0.5px;margin-left:6px;">⏳ Not synced yet</span>` : '';
+      const collectedBadge = (!isForeman && t.collected) ? `<span style="display:inline-block;background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.35);border-radius:calc(5px*var(--rscale,1));padding:1px 7px;font-size:9px;font-weight:800;letter-spacing:0.5px;margin-left:6px;">👍 Collected</span>` : '';
       return `<div class="truck-card ${si.cardCls}" ${isNewest?'style="border-color:var(--green);box-shadow:0 0 0 2px rgba(16,185,129,0.25);"':''}>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
           <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
@@ -2060,7 +2063,7 @@ function renderForemanPostStats(trucks, cfg, date) {
   el.innerHTML = `
     <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border);">🏗️ Per Post — ${dateLabel}</div>
     ${postRows.map(p => `
-    <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid ${p.color};border-radius:10px;padding:10px 12px;margin-bottom:7px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid ${p.color};border-radius:calc(10px*var(--rscale,1));padding:10px 12px;margin-bottom:7px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
         <span style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px;">
           <span style="width:8px;height:8px;border-radius:50%;background:${p.color};display:inline-block;"></span>${p.label}
@@ -2068,19 +2071,19 @@ function renderForemanPostStats(trucks, cfg, date) {
         <span style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:${p.color};">${p.total}</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center;">
-        <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:7px;padding:5px 2px;">
+        <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:calc(7px*var(--rscale,1));padding:5px 2px;">
           <div style="font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--green);">${p.shirac}</div>
           <div style="font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:1px;">Shirac</div>
         </div>
-        <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:7px;padding:5px 2px;">
+        <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:calc(7px*var(--rscale,1));padding:5px 2px;">
           <div style="font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--blue);">${p.bila}</div>
           <div style="font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:1px;">B.Shirac</div>
         </div>
-        <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:7px;padding:5px 2px;">
+        <div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:calc(7px*var(--rscale,1));padding:5px 2px;">
           <div style="font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--red);">${p.metal}</div>
           <div style="font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:1px;">Metal</div>
         </div>
-        <div style="background:rgba(232,121,249,0.08);border:1px solid rgba(232,121,249,0.2);border-radius:7px;padding:5px 2px;">
+        <div style="background:rgba(232,121,249,0.08);border:1px solid rgba(232,121,249,0.2);border-radius:calc(7px*var(--rscale,1));padding:5px 2px;">
           <div style="font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:var(--bashal);">${p.bashal}</div>
           <div style="font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:1px;">Bashal</div>
         </div>
@@ -2147,10 +2150,10 @@ function renderForemanIncoming() {
         const sealInfo  = isSealed
           ? `<div style="font-size:10px;color:var(--green);margin-top:6px;font-weight:700;">✅ Sealed by ${t.sealedBy||'sealer'}</div>`
           : `<div style="font-size:10px;color:var(--muted);margin-top:6px;">⏳ Waiting to be sealed by HSK</div>`;
-        return `<div style="background:var(--card);border:1px solid var(--border);border-left:3px solid ${typeColor};border-radius:10px;padding:12px;margin-bottom:8px;opacity:${isSealed?'0.6':'1'};">
+        return `<div style="background:var(--card);border:1px solid var(--border);border-left:3px solid ${typeColor};border-radius:calc(10px*var(--rscale,1));padding:12px;margin-bottom:8px;opacity:${isSealed?'0.6':'1'};">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <div style="font-size:18px;font-weight:800;font-family:monospace;">${t.plate}</div>
-            <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;background:${typeColor}22;color:${typeColor};border:1px solid ${typeColor}44;">${typeLabel}</span>
+            <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:calc(12px*var(--rscale,1));background:${typeColor}22;color:${typeColor};border:1px solid ${typeColor}44;">${typeLabel}</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span style="font-size:12px;font-weight:700;color:${typeColor};">🏗️ ${t.postLabel||t.postId||'—'}</span>
@@ -2223,9 +2226,9 @@ function openForemanDatePicker() {
     const bg   = isSelected ? 'var(--purple)' : 'var(--card)';
     const clr  = isSelected ? '#fff' : 'var(--text)';
     const bdr  = isSelected ? 'var(--purple)' : 'var(--border)';
-    const tag  = isToday ? '<span style="font-size:9px;background:rgba(16,185,129,0.2);color:var(--green);padding:1px 6px;border-radius:8px;font-weight:800;margin-left:5px;">TODAY</span>' : '';
+    const tag  = isToday ? '<span style="font-size:9px;background:rgba(16,185,129,0.2);color:var(--green);padding:1px 6px;border-radius:calc(8px*var(--rscale,1));font-weight:800;margin-left:5px;">TODAY</span>' : '';
     return `<div onclick="foremanSelectDate('${d}');closeModal('m-date-picker')"
-      style="background:${bg};border:1.5px solid ${bdr};border-radius:10px;padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+      style="background:${bg};border:1.5px solid ${bdr};border-radius:calc(10px*var(--rscale,1));padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
       <div>
         <div style="font-size:14px;font-weight:700;color:${clr};font-family:'Barlow Condensed',sans-serif;">${fmtDateShort(d)}${tag}</div>
         <div style="font-size:11px;color:${isSelected?'rgba(255,255,255,0.6)':'var(--muted)'};margin-top:2px;">${count} truck${count!==1?'s':''}</div>
@@ -2289,9 +2292,9 @@ function openAdminDatePicker() {
     const bg   = isSelected ? 'var(--gold)' : 'var(--card)';
     const clr  = isSelected ? '#0a0e1a'     : 'var(--text)';
     const bdr  = isSelected ? 'var(--gold)' : 'var(--border)';
-    const tag  = isToday ? '<span style="font-size:9px;background:rgba(16,185,129,0.2);color:var(--green);padding:1px 6px;border-radius:8px;font-weight:800;margin-left:5px;">TODAY</span>' : '';
+    const tag  = isToday ? '<span style="font-size:9px;background:rgba(16,185,129,0.2);color:var(--green);padding:1px 6px;border-radius:calc(8px*var(--rscale,1));font-weight:800;margin-left:5px;">TODAY</span>' : '';
     return `<div onclick="adminSelectDate('${d}');closeModal('m-date-picker')"
-      style="background:${bg};border:1.5px solid ${bdr};border-radius:10px;padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+      style="background:${bg};border:1.5px solid ${bdr};border-radius:calc(10px*var(--rscale,1));padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
       <div>
         <div style="font-size:14px;font-weight:700;color:${clr};font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">${fmtDateShort(d)}${tag}</div>
         <div style="font-size:11px;color:${isSelected?'rgba(10,14,26,0.7)':'var(--muted)'};margin-top:2px;">${count} truck${count!==1?'s':''}</div>
@@ -2391,7 +2394,7 @@ function shareReport() {
 
   const rows = SECTIONS.map(s => `
     <div onclick="shareToggleRow('${s.id}')" style="display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;user-select:none;">
-      <div id="${s.id}" data-checked="1" style="width:24px;height:24px;border-radius:7px;background:var(--gold);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;transition:all 0.15s;">✓</div>
+      <div id="${s.id}" data-checked="1" style="width:24px;height:24px;border-radius:calc(7px*var(--rscale,1));background:var(--gold);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;transition:all 0.15s;">✓</div>
       <div style="flex:1;min-width:0;">
         <div style="font-size:14px;font-weight:700;">${s.label}</div>
         <div style="font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.sub}</div>
@@ -2399,16 +2402,16 @@ function shareReport() {
     </div>`).join('');
 
   sheet.innerHTML = `
-    <div style="background:var(--surface);border-radius:22px 22px 0 0;padding:18px 16px 32px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;">
-      <div style="width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:2px;margin:0 auto 14px;"></div>
+    <div style="background:var(--surface);border-radius:calc(22px*var(--rscale,1)) calc(22px*var(--rscale,1)) 0 0;padding:18px 16px 32px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;">
+      <div style="width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:calc(2px*var(--rscale,1));margin:0 auto 14px;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
         <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;">📤 Share Report</div>
-        <div onclick="shareToggleAll()" style="font-size:11px;font-weight:700;color:var(--gold);cursor:pointer;padding:4px 8px;background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.25);border-radius:8px;">Toggle All</div>
+        <div onclick="shareToggleAll()" style="font-size:11px;font-weight:700;color:var(--gold);cursor:pointer;padding:4px 8px;background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.25);border-radius:calc(8px*var(--rscale,1));">Toggle All</div>
       </div>
       <div style="font-size:11px;color:var(--muted);margin-bottom:14px;">Choose what to include:</div>
       ${rows}
-      <button onclick="shareConfirm()" style="width:100%;margin-top:16px;background:linear-gradient(135deg,#f0a500,#d48000);color:#0a0e1a;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">✅ Continue to Share</button>
-      <button onclick="document.getElementById('share-sheet').remove()" style="width:100%;margin-top:8px;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:12px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Cancel</button>
+      <button onclick="shareConfirm()" style="width:100%;margin-top:16px;background:linear-gradient(135deg,#f0a500,#d48000);color:#0a0e1a;border:none;border-radius:calc(12px*var(--rscale,1));padding:13px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">✅ Continue to Share</button>
+      <button onclick="document.getElementById('share-sheet').remove()" style="width:100%;margin-top:8px;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:calc(12px*var(--rscale,1));padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Cancel</button>
     </div>`;
 
   document.body.appendChild(sheet);
@@ -2588,28 +2591,28 @@ function shareConfirm() {
   sheet2.id = 'share-sheet';
   sheet2.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(5px);z-index:500;display:flex;align-items:flex-end;justify-content:center;';
   sheet2.innerHTML = `
-    <div style="background:var(--surface);border-radius:22px 22px 0 0;padding:18px 16px 36px;width:100%;max-width:500px;">
-      <div style="width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:2px;margin:0 auto 16px;"></div>
+    <div style="background:var(--surface);border-radius:calc(22px*var(--rscale,1)) calc(22px*var(--rscale,1)) 0 0;padding:18px 16px 36px;width:100%;max-width:500px;">
+      <div style="width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:calc(2px*var(--rscale,1));margin:0 auto 16px;"></div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
         <div onclick="shareReport()" style="cursor:pointer;font-size:18px;color:var(--muted);">‹</div>
         <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;">📤 Share via</div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
-        <a href="https://wa.me/?text=${enc}" target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);border-radius:12px;padding:14px 8px;text-decoration:none;color:#25d366;font-size:11px;font-weight:700;">
+        <a href="https://wa.me/?text=${enc}" target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.3);border-radius:calc(12px*var(--rscale,1));padding:14px 8px;text-decoration:none;color:#25d366;font-size:11px;font-weight:700;">
           <span style="font-size:28px;">📱</span>WhatsApp
         </a>
-        <a href="mailto:?subject=Agash Report — ${encodeURIComponent(dateLabel)}&body=${enc}" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);border-radius:12px;padding:14px 8px;text-decoration:none;color:var(--blue);font-size:11px;font-weight:700;">
+        <a href="mailto:?subject=Agash Report — ${encodeURIComponent(dateLabel)}&body=${enc}" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);border-radius:calc(12px*var(--rscale,1));padding:14px 8px;text-decoration:none;color:var(--blue);font-size:11px;font-weight:700;">
           <span style="font-size:28px;">✉️</span>Email
         </a>
-        <a href="sms:?body=${enc}" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:12px;padding:14px 8px;text-decoration:none;color:var(--green);font-size:11px;font-weight:700;">
+        <a href="sms:?body=${enc}" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);border-radius:calc(12px*var(--rscale,1));padding:14px 8px;text-decoration:none;color:var(--green);font-size:11px;font-weight:700;">
           <span style="font-size:28px;">💬</span>SMS
         </a>
-        <div onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('share-text-area').value).then(()=>toast('📋 Copied!'))" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.3);border-radius:12px;padding:14px 8px;cursor:pointer;color:var(--gold);font-size:11px;font-weight:700;grid-column:span 3;">
+        <div onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('share-text-area').value).then(()=>toast('📋 Copied!'))" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.3);border-radius:calc(12px*var(--rscale,1));padding:14px 8px;cursor:pointer;color:var(--gold);font-size:11px;font-weight:700;grid-column:span 3;">
           <span style="font-size:22px;">📋</span>Copy to Clipboard
         </div>
       </div>
-      <textarea id="share-text-area" style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px;color:var(--text);font-size:12px;font-family:monospace;resize:none;height:140px;">${text}</textarea>
-      <button onclick="document.getElementById('share-sheet').remove()" style="width:100%;margin-top:10px;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:11px;padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Close</button>
+      <textarea id="share-text-area" style="width:100%;background:var(--card);border:1px solid var(--border);border-radius:calc(10px*var(--rscale,1));padding:10px;color:var(--text);font-size:12px;font-family:monospace;resize:none;height:140px;">${text}</textarea>
+      <button onclick="document.getElementById('share-sheet').remove()" style="width:100%;margin-top:10px;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:calc(11px*var(--rscale,1));padding:11px;font-size:14px;font-weight:600;cursor:pointer;">Close</button>
     </div>`;
   document.body.appendChild(sheet2);
   sheet2.addEventListener('click', e => { if (e.target === sheet2) sheet2.remove(); });
@@ -2634,7 +2637,7 @@ function renderAdminTrucks() {
   const noticeEl = document.getElementById('a-history-notice');
   if (noticeEl) {
     noticeEl.innerHTML = !isToday
-      ? `<div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;color:var(--gold);display:flex;align-items:center;gap:7px;">
+      ? `<div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:calc(8px*var(--rscale,1));padding:8px 12px;margin-bottom:10px;font-size:12px;color:var(--gold);display:flex;align-items:center;gap:7px;">
           📅 <span>Viewing history — <strong>${date}</strong>. Read-only, no changes allowed.</span>
          </div>`
       : '';
@@ -2764,10 +2767,10 @@ function renderAdminIncoming() {
         const sealBadge = isSealed
           ? `<span style="font-size:10px;color:var(--green);font-weight:700;">✅ Sealed by ${t.sealedBy||'sealer'}</span>`
           : `<span style="font-size:10px;color:var(--muted);">⏳ Waiting for sealer</span>`;
-        return `<div style="background:var(--card);border:1px solid var(--border);border-left:3px solid ${typeColor};border-radius:10px;padding:12px;margin-bottom:8px;">
+        return `<div style="background:var(--card);border:1px solid var(--border);border-left:3px solid ${typeColor};border-radius:calc(10px*var(--rscale,1));padding:12px;margin-bottom:8px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <div style="font-size:18px;font-weight:800;font-family:monospace;">${t.plate}</div>
-            <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;background:${typeColor}22;color:${typeColor};border:1px solid ${typeColor}44;">${typeLabel}</span>
+            <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:calc(12px*var(--rscale,1));background:${typeColor}22;color:${typeColor};border:1px solid ${typeColor}44;">${typeLabel}</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
             <span style="font-size:12px;font-weight:700;color:${typeColor};">🏗️ ${t.postLabel||t.postId||'—'}</span>
@@ -2821,7 +2824,7 @@ function buildPostsHTML() {
 
     const maxRows = Math.max(shiracTrucks.length, bilaTrucks.length, metalTrucks.length, bashalTrucks.length, 0);
     const cell = (plate, color) => plate
-      ? `<td style="padding:3px 4px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--text);background:${color}12;border:1px solid ${color}30;border-radius:5px;padding:2px 5px;text-align:center;letter-spacing:0.4px;">${plate}</div></td>`
+      ? `<td style="padding:3px 4px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--text);background:${color}12;border:1px solid ${color}30;border-radius:calc(5px*var(--rscale,1));padding:2px 5px;text-align:center;letter-spacing:0.4px;">${plate}</div></td>`
       : `<td style="padding:3px 4px;"><div style="height:22px;"></div></td>`;
     const plateRows = maxRows === 0 ? '' : Array.from({length:maxRows}, (_,i) => `
       <tr>
@@ -2916,13 +2919,13 @@ function buildReportsHTML(dateOverride) {
   }).filter(p => p.total > 0);
 
   const statBox = (n, label, color, bg) =>
-    `<div style="background:var(--card);border:1px solid var(--border);border-top:3px solid ${color};border-radius:10px;padding:12px 6px;text-align:center;">
+    `<div style="background:var(--card);border:1px solid var(--border);border-top:3px solid ${color};border-radius:calc(10px*var(--rscale,1));padding:12px 6px;text-align:center;">
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:${color};">${n}</div>
       <div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:3px;">${label}</div>
     </div>`;
 
   const miniBox = (n, label, color) =>
-    `<div style="background:${color}11;border:1px solid ${color}33;border-radius:7px;padding:6px 3px;text-align:center;">
+    `<div style="background:${color}11;border:1px solid ${color}33;border-radius:calc(7px*var(--rscale,1));padding:6px 3px;text-align:center;">
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;color:${color};">${n}</div>
       <div style="font-size:8px;color:var(--muted);font-weight:700;text-transform:uppercase;margin-top:1px;">${label}</div>
     </div>`;
@@ -2945,7 +2948,7 @@ function buildReportsHTML(dateOverride) {
     </div>
 
     <!-- Date load breakdown with progress bars -->
-    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:calc(10px*var(--rscale,1));padding:12px 14px;margin-bottom:16px;">
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;">📊 Load Breakdown — ${dateLabel}</div>
       ${(()=>{
         const pct = (n) => total > 0 ? Math.round(n/total*100) : 0;
@@ -2953,8 +2956,8 @@ function buildReportsHTML(dateOverride) {
           <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);">
             <span style="font-size:13px;font-weight:700;color:${color};">${label}</span>
             <div style="display:flex;align-items:center;gap:10px;">
-              <div style="width:80px;background:rgba(255,255,255,0.05);border-radius:4px;height:5px;overflow:hidden;">
-                <div style="width:${pct(n)}%;background:${color};height:100%;border-radius:4px;"></div>
+              <div style="width:80px;background:rgba(255,255,255,0.05);border-radius:calc(4px*var(--rscale,1));height:5px;overflow:hidden;">
+                <div style="width:${pct(n)}%;background:${color};height:100%;border-radius:calc(4px*var(--rscale,1));"></div>
               </div>
               <span style="font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:900;color:${color};min-width:28px;text-align:right;">${n}</span>
               <span style="font-size:10px;color:var(--muted);min-width:28px;">${pct(n)}%</span>
@@ -2982,7 +2985,7 @@ function buildReportsHTML(dateOverride) {
           // Build rows: zip all 4 type arrays into table rows
           const maxRows = Math.max(p.shiracPlates.length, p.bilaPlates.length, p.metalPlates.length, p.bashalPlates.length, 1);
           const cell = (plate, color) => plate
-            ? `<td style="padding:3px 4px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--text);background:${color}12;border:1px solid ${color}30;border-radius:5px;padding:2px 5px;text-align:center;letter-spacing:0.4px;">${plate}</div></td>`
+            ? `<td style="padding:3px 4px;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--text);background:${color}12;border:1px solid ${color}30;border-radius:calc(5px*var(--rscale,1));padding:2px 5px;text-align:center;letter-spacing:0.4px;">${plate}</div></td>`
             : `<td style="padding:3px 4px;"><div style="height:22px;"></div></td>`;
           const rows = Array.from({length:maxRows}, (_,i) => `
             <tr>
@@ -2992,7 +2995,7 @@ function buildReportsHTML(dateOverride) {
               ${cell(p.bashalPlates[i], '#e879f9')}
             </tr>`).join('');
           return `
-          <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid ${p.color};border-radius:10px;padding:11px 12px;margin-bottom:8px;">
+          <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid ${p.color};border-radius:calc(10px*var(--rscale,1));padding:11px 12px;margin-bottom:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
               <div style="display:flex;align-items:center;gap:6px;">
                 <span style="width:9px;height:9px;border-radius:50%;background:${p.color};display:inline-block;"></span>
@@ -3245,7 +3248,7 @@ function openReportsDatePicker() {
     const bdr  = isSelected ? 'var(--accent)' : 'var(--border)';
     const clr  = isSelected ? '#0a0e1a' : 'var(--text)';
     return `<div onclick="reportsSelectDate('${d}');closeModal('m-date-picker')"
-      style="background:${bg};border:1.5px solid ${bdr};border-radius:10px;padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+      style="background:${bg};border:1.5px solid ${bdr};border-radius:calc(10px*var(--rscale,1));padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
       <div>
         <div style="font-size:14px;font-weight:700;color:${clr};font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">${fmtDateShort(d)}${tag}</div>
         <div style="font-size:11px;color:${isSelected?'rgba(10,14,26,0.7)':'var(--muted)'};margin-top:2px;">${count} truck${count!==1?'s':''}</div>
@@ -3276,7 +3279,7 @@ function openCashierReportsDatePicker() {
     const bdr  = isSelected ? 'var(--accent)' : 'var(--border)';
     const clr  = isSelected ? '#0a0e1a' : 'var(--text)';
     return `<div onclick="cashierReportsSelectDate('${d}');closeModal('m-date-picker')"
-      style="background:${bg};border:1.5px solid ${bdr};border-radius:10px;padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
+      style="background:${bg};border:1.5px solid ${bdr};border-radius:calc(10px*var(--rscale,1));padding:11px 13px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;">
       <div>
         <div style="font-size:14px;font-weight:700;color:${clr};font-family:'Barlow Condensed',sans-serif;letter-spacing:0.3px;">${fmtDateShort(d)}${tag}</div>
         <div style="font-size:11px;color:${isSelected?'rgba(10,14,26,0.7)':'var(--muted)'};margin-top:2px;">${count} truck${count!==1?'s':''}</div>
@@ -3360,14 +3363,14 @@ function renderManage() {
         </div>
       </div>
       <div style="display:flex;gap:7px;">
-        <button onclick="shareViaWhatsApp()" style="flex:1;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.3);color:#25d366;border-radius:9px;padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
+        <button onclick="shareViaWhatsApp()" style="flex:1;background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.3);color:#25d366;border-radius:calc(9px*var(--rscale,1));padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
           📱 Share via WhatsApp
         </button>
-        <button onclick="copyAppLink()" style="flex:1;background:var(--blue2);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:9px;padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
+        <button onclick="copyAppLink()" style="flex:1;background:var(--blue2);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:calc(9px*var(--rscale,1));padding:9px 6px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">
           🔗 Copy Link
         </button>
       </div>
-      <button onclick="showInstallQR()" style="width:100%;background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.35);color:var(--accent);border-radius:9px;padding:10px 6px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Barlow',sans-serif;">
+      <button onclick="showInstallQR()" style="width:100%;background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.35);color:var(--accent);border-radius:calc(9px*var(--rscale,1));padding:10px 6px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Barlow',sans-serif;">
         ▦ Install QR Code
       </button>
     </div>`;
@@ -3388,7 +3391,7 @@ function renderManageArrimeurs() {
   const list = cfg.arrimeurs || [];
   const tags = list.length
     ? list.map(n => `
-        <div style="display:flex;align-items:center;gap:5px;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.25);border-radius:8px;padding:5px 10px;">
+        <div style="display:flex;align-items:center;gap:5px;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.25);border-radius:calc(8px*var(--rscale,1));padding:5px 10px;">
           <span style="font-size:12px;font-weight:700;color:var(--teal);">${n}</span>
           <span onclick="deleteArrimeur('${n.replace(/'/g,"\\'")}',this)" style="color:var(--red);font-size:14px;cursor:pointer;line-height:1;margin-left:2px;">×</span>
         </div>`).join('')
@@ -3400,7 +3403,7 @@ function renderManageArrimeurs() {
         <input id="new-arrimeur-input" class="form-input" placeholder="Nom de l'arrimeur…" autocomplete="off"
           style="flex:1;padding:9px 12px;font-size:13px;"
           onkeydown="if(event.key==='Enter')addArrimeur()">
-        <button onclick="addArrimeur()" style="background:var(--teal);color:#0a0e1a;border:none;border-radius:9px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Barlow',sans-serif;white-space:nowrap;">+ Ajouter</button>
+        <button onclick="addArrimeur()" style="background:var(--teal);color:#0a0e1a;border:none;border-radius:calc(9px*var(--rscale,1));padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:'Barlow',sans-serif;white-space:nowrap;">+ Ajouter</button>
       </div>
     </div>`;
 }
@@ -3646,19 +3649,19 @@ window.doInstallPWA = function() {
   }
 
   sheet.innerHTML = `
-    <div style="background:var(--surface);border-radius:22px 22px 0 0;padding:20px 16px 40px;width:100%;max-width:500px;">
-      <div style="width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:2px;margin:0 auto 20px;"></div>
+    <div style="background:var(--surface);border-radius:calc(22px*var(--rscale,1)) calc(22px*var(--rscale,1)) 0 0;padding:20px 16px 40px;width:100%;max-width:500px;">
+      <div style="width:36px;height:4px;background:rgba(255,255,255,0.12);border-radius:calc(2px*var(--rscale,1));margin:0 auto 20px;"></div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
-        <canvas id="install-sheet-icon" width="56" height="56" style="border-radius:14px;flex-shrink:0;"></canvas>
+        <canvas id="install-sheet-icon" width="56" height="56" style="border-radius:calc(14px*var(--rscale,1));flex-shrink:0;"></canvas>
         <div>
           <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;letter-spacing:0.3px;">Install Agash</div>
           <div style="font-size:12px;color:var(--muted);margin-top:2px;">Add to your home screen</div>
         </div>
       </div>
-      <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;">
+      <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:calc(14px*var(--rscale,1));padding:16px;margin-bottom:14px;">
         ${steps}
       </div>
-      <button onclick="document.getElementById('install-sheet').remove()" style="width:100%;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:12px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;">
+      <button onclick="document.getElementById('install-sheet').remove()" style="width:100%;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:calc(12px*var(--rscale,1));padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;">
         Close
       </button>
     </div>`;
@@ -3686,28 +3689,171 @@ window.openInstallSheet = window.doInstallPWA;
 const APP_BASE_URL = 'https://kabweynew.github.io/Agash/index.html';
 const INSTALL_URL  = APP_BASE_URL + '?install=1';
 
+// ── QR CODE GENERATOR (byte mode, ECC level M, versions 1-10) ──
+window.makeQR = function(text) {
+  var ECC = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];   // ECC codewords per block (level M)
+  var BLK = [-1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5];             // number of blocks (level M)
+  var bytes = Array.from(new TextEncoder().encode(text));
+  function rawModules(v) {
+    var r = (16 * v + 128) * v + 64;
+    if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+    return r;
+  }
+  var ver = 1;
+  for (; ver <= 10; ver++) {
+    var cap = Math.floor(rawModules(ver) / 8) - ECC[ver] * BLK[ver];
+    if (4 + (ver < 10 ? 8 : 16) + 8 * bytes.length <= cap * 8) break;
+  }
+  if (ver > 10) throw new Error('QR: text too long');
+  var bits = [];
+  function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+  put(4, 4); put(bytes.length, ver < 10 ? 8 : 16);
+  bytes.forEach(function (b) { put(b, 8); });
+  var dataCap = (Math.floor(rawModules(ver) / 8) - ECC[ver] * BLK[ver]) * 8;
+  put(0, Math.min(4, dataCap - bits.length));
+  put(0, (8 - bits.length % 8) % 8);
+  for (var pad = 0xEC; bits.length < dataCap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+  var data = [];
+  for (var i = 0; i < bits.length; i += 8) { var v = 0; for (var j = 0; j < 8; j++) v = (v << 1) | bits[i + j]; data.push(v); }
+
+  function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; }
+  function divisor(deg) {
+    var r = []; for (var i = 0; i < deg - 1; i++) r.push(0); r.push(1);
+    var root = 1;
+    for (var i = 0; i < deg; i++) { for (var j = 0; j < deg; j++) { r[j] = mul(r[j], root); if (j + 1 < deg) r[j] ^= r[j + 1]; } root = mul(root, 2); }
+    return r;
+  }
+  function remainder(d, div) {
+    var r = div.map(function () { return 0; });
+    d.forEach(function (b) { var f = b ^ r.shift(); r.push(0); div.forEach(function (c, i) { r[i] ^= mul(c, f); }); });
+    return r;
+  }
+  var nb = BLK[ver], eccLen = ECC[ver], raw = Math.floor(rawModules(ver) / 8);
+  var shortN = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(eccLen), blocks = [], k = 0;
+  for (var i = 0; i < nb; i++) {
+    var dat = data.slice(k, k + shortLen - eccLen + (i < shortN ? 0 : 1)); k += dat.length;
+    var ecc = remainder(dat, div);
+    if (i < shortN) dat.push(0);
+    blocks.push(dat.concat(ecc));
+  }
+  var all = [];
+  for (var i = 0; i < blocks[0].length; i++) blocks.forEach(function (b, j) { if (i != shortLen - eccLen || j >= shortN) all.push(b[i]); });
+
+  var size = ver * 4 + 17, m = [], fn = [];
+  for (var y = 0; y < size; y++) { m.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+  function setF(x, y, d) { m[y][x] = d; fn[y][x] = true; }
+  for (var i = 0; i < size; i++) { setF(6, i, i % 2 == 0); setF(i, 6, i % 2 == 0); }
+  function finder(cx, cy) {
+    for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+      var d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy;
+      if (x >= 0 && x < size && y >= 0 && y < size) setF(x, y, d != 2 && d != 4);
+    }
+  }
+  finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+  var pos = [];
+  if (ver > 1) {
+    var na = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2;
+    pos = [6]; for (var p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+  }
+  pos.forEach(function (px, i) { pos.forEach(function (py, j) {
+    if ((i == 0 && j == 0) || (i == 0 && j == pos.length - 1) || (i == pos.length - 1 && j == 0)) return;
+    for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) setF(px + dx, py + dy, Math.max(Math.abs(dx), Math.abs(dy)) != 1);
+  }); });
+  function fmt(mask) {
+    var d = (0 << 3) | mask, r = d;                       // level M = 0
+    for (var i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+    var b = ((d << 10) | r) ^ 0x5412;
+    function bit(i) { return ((b >>> i) & 1) != 0; }
+    for (var i = 0; i <= 5; i++) setF(8, i, bit(i));
+    setF(8, 7, bit(6)); setF(8, 8, bit(7)); setF(7, 8, bit(8));
+    for (var i = 9; i < 15; i++) setF(14 - i, 8, bit(i));
+    for (var i = 0; i < 8; i++) setF(size - 1 - i, 8, bit(i));
+    for (var i = 8; i < 15; i++) setF(8, size - 15 + i, bit(i));
+    setF(8, size - 8, true);
+  }
+  fmt(0);
+  if (ver >= 7) {
+    var r = ver; for (var i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+    var vb = (ver << 12) | r;
+    for (var i = 0; i < 18; i++) { var c = ((vb >>> i) & 1) != 0, a = size - 11 + i % 3, b2 = Math.floor(i / 3); setF(a, b2, c); setF(b2, a, c); }
+  }
+  var idx = 0;
+  for (var right = size - 1; right >= 1; right -= 2) {
+    if (right == 6) right = 5;
+    for (var vert = 0; vert < size; vert++) for (var j = 0; j < 2; j++) {
+      var x = right - j, up = ((right + 1) & 2) == 0, y = up ? size - 1 - vert : vert;
+      if (!fn[y][x] && idx < all.length * 8) { m[y][x] = ((all[idx >>> 3] >>> (7 - (idx & 7))) & 1) != 0; idx++; }
+    }
+  }
+  function applyMask(mask) {
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      var inv;
+      switch (mask) {
+        case 0: inv = (x + y) % 2 == 0; break; case 1: inv = y % 2 == 0; break;
+        case 2: inv = x % 3 == 0; break; case 3: inv = (x + y) % 3 == 0; break;
+        case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 == 0; break;
+        case 5: inv = x * y % 2 + x * y % 3 == 0; break;
+        case 6: inv = (x * y % 2 + x * y % 3) % 2 == 0; break;
+        default: inv = ((x + y) % 2 + x * y % 3) % 2 == 0;
+      }
+      if (!fn[y][x] && inv) m[y][x] = !m[y][x];
+    }
+  }
+  function penalty() {
+    var p = 0, dark = 0;
+    for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+      if (m[y][x]) dark++;
+      if (x < size - 1 && y < size - 1 && m[y][x] == m[y][x + 1] && m[y][x] == m[y + 1][x] && m[y][x] == m[y + 1][x + 1]) p += 3;
+    }
+    for (var t = 0; t < 2; t++) for (var a = 0; a < size; a++) {
+      var run = 1;
+      for (var b = 1; b < size; b++) {
+        var cur = t ? m[b][a] : m[a][b], prev = t ? m[b - 1][a] : m[a][b - 1];
+        if (cur == prev) { run++; if (run == 5) p += 3; else if (run > 5) p++; } else run = 1;
+      }
+    }
+    p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    return p;
+  }
+  var best = 0, bestP = Infinity;
+  for (var mk = 0; mk < 8; mk++) { applyMask(mk); var pp = penalty(); if (pp < bestP) { bestP = pp; best = mk; } applyMask(mk); }
+  applyMask(best); fmt(best);
+  return m;
+};
+
+window.drawQR = function(canvas, text, px) {
+  var m = makeQR(text), n = m.length, quiet = 4, scale = Math.max(1, Math.floor(px / (n + quiet * 2)));
+  var dim = (n + quiet * 2) * scale;
+  canvas.width = canvas.height = dim;
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, dim, dim);
+  ctx.fillStyle = '#000';
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (m[y][x]) ctx.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale);
+};
+
 window.showInstallQR = function() {
   const old = document.getElementById('qr-sheet'); if (old) old.remove();
   const sheet = document.createElement('div');
   sheet.id = 'qr-sheet';
   sheet.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(6px);z-index:9200;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;';
   sheet.innerHTML = `
-    <div style="background:var(--surface);border:1px solid var(--border2);border-radius:22px;padding:22px 18px;width:100%;max-width:360px;text-align:center;">
+    <div style="background:var(--surface);border:1px solid var(--border2);border-radius:calc(22px*var(--rscale,1));padding:22px 18px;width:100%;max-width:360px;text-align:center;">
       <div style="font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:900;">Install Agash</div>
       <div style="font-size:12px;color:var(--muted);margin:4px 0 16px;">Scan with the phone camera to install the app</div>
-      <div id="qr-box" style="background:#fff;border-radius:16px;padding:14px;display:inline-block;"></div>
+      <div id="qr-box" style="background:#fff;border-radius:calc(16px*var(--rscale,1));padding:14px;display:inline-block;"></div>
       <div style="font-size:10px;color:var(--muted);word-break:break-all;margin:12px 0 16px;">${INSTALL_URL}</div>
       <div style="display:flex;gap:8px;margin-bottom:8px;">
-        <button onclick="downloadInstallQR()" style="flex:1;background:var(--blue2);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:10px;padding:11px 6px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">⬇ Save image</button>
-        <button onclick="printInstallQR()" style="flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--sub);border-radius:10px;padding:11px 6px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">🖨 Print</button>
+        <button onclick="downloadInstallQR()" style="flex:1;background:var(--blue2);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:calc(10px*var(--rscale,1));padding:11px 6px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">⬇ Save image</button>
+        <button onclick="printInstallQR()" style="flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--sub);border-radius:calc(10px*var(--rscale,1));padding:11px 6px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Barlow',sans-serif;">🖨 Print</button>
       </div>
-      <button onclick="document.getElementById('qr-sheet').remove()" style="width:100%;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;">Close</button>
+      <button onclick="document.getElementById('qr-sheet').remove()" style="width:100%;background:rgba(255,255,255,0.05);color:var(--sub);border:1px solid var(--border);border-radius:calc(10px*var(--rscale,1));padding:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;">Close</button>
     </div>`;
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.remove(); });
   document.body.appendChild(sheet);
   const box = document.getElementById('qr-box');
   if (typeof QRCode === 'undefined') {
-    box.innerHTML = '<div style="color:#111;font-size:13px;padding:30px 10px;width:220px;">QR library could not load — check your internet connection and reopen.</div>';
+    const cv = document.createElement('canvas'); cv.style.cssText = 'display:block;width:232px;height:232px;image-rendering:pixelated'; box.appendChild(cv);
+    try { drawQR(cv, INSTALL_URL, 464); } catch (e) { box.innerHTML = '<div style="color:#111;font-size:13px;padding:30px 10px;width:220px;">Could not draw the QR code.</div>'; }
     return;
   }
   new QRCode(box, { text: INSTALL_URL, width: 232, height: 232, colorDark: '#000000', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
@@ -3741,10 +3887,10 @@ function showInstallLanding() {
   el.id = 'install-landing';
   el.style.cssText = 'position:fixed;inset:0;z-index:9050;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;';
   el.innerHTML = `
-    <canvas id="install-landing-icon" width="112" height="112" style="border-radius:26px;box-shadow:0 10px 40px rgba(240,165,0,0.25);margin-bottom:22px;"></canvas>
+    <canvas id="install-landing-icon" width="112" height="112" style="border-radius:calc(26px*var(--rscale,1));box-shadow:0 10px 40px rgba(240,165,0,0.25);margin-bottom:22px;"></canvas>
     <div style="font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:900;letter-spacing:0.5px;">Agash</div>
     <div style="font-size:14px;color:var(--sub);margin:6px 0 28px;max-width:280px;">Installs as a real app with its own icon on your phone.</div>
-    <button onclick="doInstallPWA()" style="background:var(--accent);color:#0a0e1a;border:none;border-radius:14px;padding:16px 38px;font-size:17px;font-weight:800;cursor:pointer;font-family:'Barlow',sans-serif;box-shadow:0 8px 28px rgba(240,165,0,0.3);">📲 Install App</button>
+    <button onclick="doInstallPWA()" style="background:var(--accent);color:#0a0e1a;border:none;border-radius:calc(14px*var(--rscale,1));padding:16px 38px;font-size:17px;font-weight:800;cursor:pointer;font-family:'Barlow',sans-serif;box-shadow:0 8px 28px rgba(240,165,0,0.3);">📲 Install App</button>
     <button onclick="closeInstallLanding()" style="margin-top:18px;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Barlow',sans-serif;">Continue in browser</button>`;
   document.body.appendChild(el);
   const ic = document.getElementById('install-landing-icon');
@@ -3778,7 +3924,7 @@ function renderManageSuspendSection() {
         <div class="manage-sub">Blocks all non-admin users from adding new trucks</div>
       </div>
       <div class="manage-acts">
-        <span style="font-size:10px;font-weight:800;letter-spacing:0.5px;padding:4px 10px;border-radius:20px;background:${suspended?'rgba(239,68,68,0.15)':'rgba(16,185,129,0.15)'};color:${suspended?'var(--red)':'var(--green)'};margin-right:6px;">${suspended?'SUSPENDED':'ACTIVE'}</span>
+        <span style="font-size:10px;font-weight:800;letter-spacing:0.5px;padding:4px 10px;border-radius:calc(20px*var(--rscale,1));background:${suspended?'rgba(239,68,68,0.15)':'rgba(16,185,129,0.15)'};color:${suspended?'var(--red)':'var(--green)'};margin-right:6px;">${suspended?'SUSPENDED':'ACTIVE'}</span>
         <div class="m-btn ${suspended?'m-btn-pin':'m-btn-perm'}" onclick="toggleSuspend()">${suspended?'▶️ Resume':'🚫 Suspend'}</div>
       </div>
     </div>`;
@@ -3891,12 +4037,12 @@ async function manualRefresh(silent) {
   }
   try {
     const [trucksSnap, configSnap, incomingSnap] = await Promise.all([
-      db.collection('kab_trucks').orderBy('ts','desc').get({ source: 'server' }),
-      db.collection('kab_config').doc('main').get({ source: 'server' }),
-      db.collection('kab_incoming').get({ source: 'server' }).catch(() => ({ forEach(){} })),
+      COL('kab_trucks').orderBy('ts','desc').get({ source: 'server' }),
+      COL('kab_config').doc('main').get({ source: 'server' }),
+      COL('kab_incoming').get({ source: 'server' }).catch(() => ({ forEach(){} })),
     ]);
     _trucks = trucksSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-    if (configSnap.exists) { _config = configSnap.data(); _configFromServer = true; try { localStorage.setItem('kab_config_v2', JSON.stringify(_config)); } catch(e) {} }
+    if (configSnap.exists) { _config = configSnap.data(); _configFromServer = true; try { localStorage.setItem(_lsk('kab_config_v2'), JSON.stringify(_config)); } catch(e) {} }
     _kabIncoming = {};
     incomingSnap.forEach(d => { _kabIncoming[d.id] = d.data(); });
     _lastSyncTs = Date.now();
@@ -4119,7 +4265,7 @@ function renderAdminTypeBar(trucks) {
   const bashal  = trucks.filter(t => t.status === 'bashal').length;
   const total   = trucks.length;
   const item = (icon, label, n, color) =>
-    `<div style="display:flex;align-items:center;gap:5px;background:${color}14;border:1px solid ${color}33;border-radius:8px;padding:4px 10px;white-space:nowrap;">
+    `<div style="display:flex;align-items:center;gap:5px;background:${color}14;border:1px solid ${color}33;border-radius:calc(8px*var(--rscale,1));padding:4px 10px;white-space:nowrap;">
       <span style="font-size:13px;">${icon}</span>
       <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:${color};">${n}</span>
       <span style="font-size:10px;font-weight:700;color:${color};opacity:0.8;">${label}</span>
@@ -4129,7 +4275,7 @@ function renderAdminTypeBar(trucks) {
     item('🚚', 'B.Shirac', bila,   '#3b82f6') +
     item('🏗️', 'Metal',    metal,  '#ef4444') +
     item('🔮', 'Bashal',   bashal, '#e879f9') +
-    (total > 0 ? `<div style="display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:4px 10px;white-space:nowrap;margin-left:auto;">
+    (total > 0 ? `<div style="display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:calc(8px*var(--rscale,1));padding:4px 10px;white-space:nowrap;margin-left:auto;">
       <span style="font-size:10px;font-weight:700;color:var(--muted);">TOTAL</span>
       <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--text);">${total}</span>
     </div>` : '');
@@ -4138,7 +4284,7 @@ function renderAdminTypeBar(trucks) {
 
 function openPinChange(type, id, name) {
   pinChangeTarget = { type, id };
-  document.getElementById('pin-change-label').textContent = `New PIN for ${name} (4 digits)`;
+  document.getElementById('pin-change-label').textContent = `New PIN for ${name} (4 to 6 digits)`;
   document.getElementById('new-pin-val').value = '';
   document.getElementById('new-pin-val').type = 'password';
   document.getElementById('pin-eye').textContent = '👁';
@@ -4158,8 +4304,11 @@ function resetPinToDefault() {
 }
 async function savePinChange() {
   const pin = document.getElementById('new-pin-val').value.trim();
-  if (pin.length !== 4 || isNaN(pin)) { toast('⚠️ PIN must be 4 digits!'); return; }
+  if (!/^\d{4,6}$/.test(pin)) { toast('⚠️ PIN must be 4 to 6 digits!'); return; }
   const { type, id } = pinChangeTarget;
+  await loadPinIndex();
+  const clash = _pinIndex.find(x => x.pin === pin && !(x.c.id === _cid() && x.r.role === type && (type !== 'post' || x.r.id === id)));
+  if (clash) { toast('⚠️ That PIN is already used. Choose another.'); return; }
   await updateConfig(cfg => {
     if      (type === 'admin')   cfg.apin = pin;
     else if (type === 'foreman') cfg.foreman.pin = pin;
@@ -4255,10 +4404,10 @@ function exportTrucksExcel() {
 async function clearAllTrucks() {
   if (!confirm('⚠️ Delete ALL truck data everywhere? Cannot be undone!')) return;
   _trucks = [];
-  localStorage.removeItem('kab_trucks_v2');
+  localStorage.removeItem(_lsk('kab_trucks_v2'));
   if (db) {
     try {
-      const snap = await db.collection('kab_trucks').get();
+      const snap = await COL('kab_trucks').get();
       const batch = db.batch();
       snap.docs.forEach(d => batch.delete(d.ref));
       await batch.commit();
@@ -4283,6 +4432,7 @@ function toast(msg) {
 // INIT
 // ══════════════════════════════════════════════════════════
 function init() {
+  installCoRibbons();
   const today = new Date().toISOString().split('T')[0];
   document.getElementById('f-date').value = today;
   buildPostGrid();
@@ -4291,11 +4441,14 @@ function init() {
   updateReportsDateDisplay();
   updateCashierReportsDateDisplay();
   updateSyncBar();
+  watchCompanyStatus();
+  watchCompanyLook();
+  startLock();
   initPullToRefresh();
   // Always start at the login screen — never boot straight into an
   // internal screen, no matter which one the markup happens to mark active.
   currentUser = null;
-  showScreen('s-login');
+  // PIN-only login: startLock() already showed the PIN screen. Never show a names list.
 }
 init();
 showSplash();
